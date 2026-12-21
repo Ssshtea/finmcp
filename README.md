@@ -1,0 +1,1 @@
+#What it does: You upload a bank or UPI statement (CSV). An MCP server exposes tools like search_transactions, categorize, monthly_summary, find_subscriptions, and detect_anomalies. An agent uses those tools to answer questions such as "Why was my spending higher in October?" or "Which subscriptions am I forgetting about?"
