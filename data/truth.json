@@ -1,0 +1,97 @@
+{
+  "monthly_spend_by_category": {
+    "2026-01": {
+      "food": 3120.62,
+      "groceries": 4799.07,
+      "subscriptions": 2567.0,
+      "transport": 1271.63,
+      "shopping": 1538.9,
+      "bills": 775.73
+    },
+    "2026-02": {
+      "food": 2729.46,
+      "subscriptions": 2567.0,
+      "shopping": 5202.12,
+      "groceries": 1370.81,
+      "transport": 1177.59
+    },
+    "2026-03": {
+      "groceries": 3200.14,
+      "bills": 2930.31,
+      "food": 2356.01,
+      "subscriptions": 2567.0,
+      "shopping": 9214.8,
+      "transport": 913.6
+    },
+    "2026-04": {
+      "food": 2271.06,
+      "transport": 1554.2,
+      "subscriptions": 2567.0,
+      "bills": 459.89,
+      "shopping": 4539.9,
+      "groceries": 727.9
+    },
+    "2026-05": {
+      "food": 1476.71,
+      "bills": 849.76,
+      "transport": 1911.64,
+      "subscriptions": 2567.0,
+      "shopping": 6959.26,
+      "groceries": 3330.4
+    },
+    "2026-06": {
+      "groceries": 4543.64,
+      "food": 1730.32,
+      "subscriptions": 2567.0,
+      "transport": 1440.89,
+      "shopping": 958.43
+    },
+    "2026-07": {
+      "food": 3160.68,
+      "transport": 503.05,
+      "subscriptions": 2567.0,
+      "groceries": 4664.13,
+      "bills": 794.9,
+      "shopping": 1849.97
+    },
+    "2026-08": {
+      "food": 3275.21,
+      "transport": 1131.86,
+      "groceries": 5827.47,
+      "subscriptions": 2567.0
+    },
+    "2026-09": {
+      "food": 1958.55,
+      "groceries": 3686.01,
+      "subscriptions": 2567.0,
+      "bills": 412.75,
+      "transport": 750.96
+    },
+    "2026-10": {
+      "food": 2610.75,
+      "groceries": 2038.8,
+      "subscriptions": 2567.0,
+      "transport": 1143.27,
+      "shopping": 49651.94,
+      "bills": 1073.99
+    },
+    "2026-11": {
+      "shopping": 5039.08,
+      "bills": 2342.82,
+      "subscriptions": 2567.0,
+      "food": 985.86,
+      "transport": 1236.23,
+      "groceries": 2928.29
+    }
+  },
+  "subscriptions": [
+    "Netflix",
+    "Spotify",
+    "Gym Membership",
+    "CloudNotes Pro"
+  ],
+  "anomalies": [
+    "UPI/Croma Electronics/884213 on 2026-10-14 (45000)",
+    "Duplicate UPI/Swiggy/551122 on 2026-08-09 (349.00 x2)"
+  ]
+}
