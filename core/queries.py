@@ -1,3 +1,63 @@
+import statistics
+def find_subscriptions(conn, min_months=3):
+    """Recurring debits: same description and amount in at least min_months different months."""
+    rows = conn.execute(
+        "SELECT description, amount, "
+        "COUNT(DISTINCT strftime('%Y-%m', date)) AS months, "
+        "MIN(date) AS first_seen, MAX(date) AS last_seen "
+        "FROM transactions WHERE type = 'debit' "
+        "GROUP BY description, amount HAVING months >= ? "
+        "ORDER BY description",
+        (min_months,),
+    ).fetchall()
+    subs = []
+    for r in rows:
+        monthly = round(-r["amount"], 2)
+        subs.append({
+            "name": r["description"].removesuffix(" SUBSCRIPTION"),
+            "description": r["description"],
+            "monthly_cost": monthly,
+            "yearly_cost": round(monthly * 12, 2),
+            "months_seen": r["months"],
+            "first_seen": r["first_seen"],
+            "last_seen": r["last_seen"],
+        })
+    return subs
+
+
+def find_anomalies(conn, z_threshold=3.0):
+    """Unusually large debits (z-score) and possible duplicate charges."""
+    debits = conn.execute(
+        "SELECT id, date, description, amount FROM transactions WHERE type = 'debit'"
+    ).fetchall()
+    amounts = [-r["amount"] for r in debits]
+
+    large = []
+    if len(amounts) > 1:
+        mean = statistics.mean(amounts)
+        std = statistics.pstdev(amounts)
+        if std > 0:
+            for r in debits:
+                z = (-r["amount"] - mean) / std
+                if z >= z_threshold:
+                    large.append({
+                        "id": r["id"],
+                        "date": r["date"],
+                        "description": r["description"],
+                        "amount": r["amount"],
+                        "z_score": round(z, 1),
+                    })
+
+    dups = conn.execute(
+        "SELECT date, description, amount, COUNT(*) AS times "
+        "FROM transactions GROUP BY date, description, amount HAVING COUNT(*) > 1"
+    ).fetchall()
+
+    return {
+        "large_transactions": large,
+        "possible_duplicates": [dict(r) for r in dups],
+    }
+
 def search_transactions(conn, keyword=None, category=None,
                         start_date=None, end_date=None, limit=50):
     sql = ("SELECT id, date, description, amount, type, category "

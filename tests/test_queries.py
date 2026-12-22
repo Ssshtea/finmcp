@@ -4,7 +4,8 @@ from pathlib import Path
 import pytest
 
 from core.db import get_connection, load_csv
-from core.queries import monthly_summary, search_transactions
+from core.queries import (find_anomalies, find_subscriptions,
+                          monthly_summary, search_transactions)
 
 ROOT = Path(__file__).resolve().parent.parent
 CSV = ROOT / "data" / "statement.csv"
@@ -43,3 +44,19 @@ def test_search_is_safe_from_sql_injection(conn):
     rows = search_transactions(conn, keyword="'; DROP TABLE transactions; --")
     assert rows == []
     assert conn.execute("SELECT COUNT(*) FROM transactions").fetchone()[0] > 0
+
+def test_find_subscriptions_matches_truth(conn):
+    found = {s["name"].lower() for s in find_subscriptions(conn)}
+    expected = {name.lower() for name in TRUTH["subscriptions"]}
+    assert found == expected
+
+
+def test_find_anomalies_finds_planted_items(conn):
+    result = find_anomalies(conn)
+    large = result["large_transactions"]
+    assert len(large) == 1
+    assert "Croma" in large[0]["description"]
+    dups = result["possible_duplicates"]
+    assert len(dups) == 1
+    assert "551122" in dups[0]["description"]
+    assert dups[0]["times"] == 2
