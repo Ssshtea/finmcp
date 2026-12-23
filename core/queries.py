@@ -101,3 +101,36 @@ def monthly_summary(conn, month):
         "total_spend": round(sum(by_category.values()), 2),
         "by_category": by_category,
     }
+
+def compare_months(conn, month, baseline_month):
+    cur = monthly_summary(conn, month)
+    base = monthly_summary(conn, baseline_month)
+    cats = set(cur["by_category"]) | set(base["by_category"])
+    changes = []
+    for c in cats:
+        a = cur["by_category"].get(c, 0.0)
+        b = base["by_category"].get(c, 0.0)
+        changes.append({
+            "category": c,
+            "month_total": a,
+            "baseline_total": b,
+            "change": round(a - b, 2),
+        })
+    changes.sort(key=lambda x: abs(x["change"]), reverse=True)
+
+    top = conn.execute(
+        "SELECT date, description, amount, category FROM transactions "
+        "WHERE type = 'debit' AND strftime('%Y-%m', date) = ? "
+        "ORDER BY amount ASC LIMIT 3",
+        (month,),
+    ).fetchall()
+
+    return {
+        "month": month,
+        "baseline_month": baseline_month,
+        "total_spend": cur["total_spend"],
+        "baseline_total_spend": base["total_spend"],
+        "total_change": round(cur["total_spend"] - base["total_spend"], 2),
+        "changes_by_category": changes,
+        "largest_transactions_in_month": [dict(r) for r in top],
+    }

@@ -2,6 +2,7 @@ import csv
 import sqlite3
 
 from core.categorize import categorize
+from pathlib import Path
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS transactions (
@@ -14,7 +15,12 @@ CREATE TABLE IF NOT EXISTS transactions (
 );
 CREATE INDEX IF NOT EXISTS idx_tx_date ON transactions(date);
 """
-
+def get_readonly_connection(db_path="finmcp.db"):
+    """Connection that cannot modify the database. Used by the MCP server."""
+    uri = Path(db_path).resolve().as_uri() + "?mode=ro"
+    conn = sqlite3.connect(uri, uri=True)
+    conn.row_factory = sqlite3.Row
+    return conn
 
 def get_connection(db_path="finmcp.db"):
     conn = sqlite3.connect(db_path)

@@ -1,10 +1,11 @@
 import json
+import sqlite3
 from pathlib import Path
 
 import pytest
 
-from core.db import get_connection, load_csv
-from core.queries import (find_anomalies, find_subscriptions,
+from core.db import get_connection, get_readonly_connection, load_csv
+from core.queries import (compare_months, find_anomalies, find_subscriptions,
                           monthly_summary, search_transactions)
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -60,3 +61,23 @@ def test_find_anomalies_finds_planted_items(conn):
     assert len(dups) == 1
     assert "551122" in dups[0]["description"]
     assert dups[0]["times"] == 2
+
+def test_compare_months_explains_october_jump(conn):
+    result = compare_months(conn, "2026-10", "2026-09")
+    top = result["changes_by_category"][0]
+    assert top["category"] == "shopping"
+    oct_shop = TRUTH["monthly_spend_by_category"]["2026-10"]["shopping"]
+    sep_shop = TRUTH["monthly_spend_by_category"]["2026-09"].get("shopping", 0.0)
+    assert top["change"] == pytest.approx(oct_shop - sep_shop, abs=0.01)
+    assert result["largest_transactions_in_month"][0]["amount"] == -45000
+
+
+def test_readonly_connection_blocks_writes(tmp_path):
+    db = tmp_path / "ro.db"
+    writer = get_connection(db)
+    load_csv(writer, CSV)
+    writer.close()
+    ro = get_readonly_connection(db)
+    with pytest.raises(sqlite3.OperationalError):
+        ro.execute("DELETE FROM transactions")
+    ro.close()
