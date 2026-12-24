@@ -29,7 +29,7 @@ It also exposes one MCP **resource**, `finmcp://info`, with the date range, cate
 - **Logic is separate from the server.** All business logic lives in `core/` and is tested without any MCP or LLM involved. The MCP tools are thin wrappers.
 - **Safe by construction.** Parameterized SQL only, strict input validation with error messages that tell the model how to fix its call, hard caps on result size, and a read-only database connection (least privilege).
 - **Provider-agnostic LLM layer.** One OpenAI-compatible client works with Gemini and Groq, selected by an environment variable, so models can be compared and swapped when free-tier limits hit.
-- **Tool selection is measured, not assumed.** `scripts/tool_probe.py` checks which tool and arguments a model picks for 16 questions. Findings and fixes are in [`notes/tool_probe_log.md`](notes/tool_probe_log.md).
+- **Tool selection is measured, not assumed.** `scripts/tool_probe.py` checks which tool and arguments a model picks for 16 questions.
 - **MCP SDK pinned to v1** (`mcp<2`). Version 2 renamed `FastMCP` to `MCPServer`, which would break this code. Migrating is a small change planned for later.
 
 ## Project structure
