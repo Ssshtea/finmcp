@@ -41,7 +41,6 @@ agent/       LLM client with retry, MCP client bridge
 data/        synthetic statement generator, statement.csv, truth.json
 scripts/     smoke_test.py (calls every tool), tool_probe.py, list_models.py
 tests/       pytest suite (queries checked against truth.json, validation, bridge)
-notes/       daily engineering notes and the tool probe log
 ```
 
 ## Setup
@@ -98,6 +97,3 @@ python scripts/tool_probe.py        # asks an LLM 16 questions and checks which 
 
 *Evaluation and security results will be added here as they are measured (target: Days 8-12).*
 
-## Notes
-
-Daily engineering notes are in [`notes/`](notes/). They record the decisions, mistakes, and fixes made along the way.
