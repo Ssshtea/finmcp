@@ -36,3 +36,10 @@ def validate_limit(limit):
     if isinstance(limit, bool) or not isinstance(limit, int) or not 1 <= limit <= 200:
         raise ValueError("limit must be an integer between 1 and 200")
     return limit
+
+def validate_amount(value, field="amount"):
+    if value is None:
+        return None
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or value < 0:
+        raise ValueError(f"{field} must be a non-negative number (rupees)")
+    return value

@@ -59,7 +59,8 @@ def find_anomalies(conn, z_threshold=3.0):
     }
 
 def search_transactions(conn, keyword=None, category=None,
-                        start_date=None, end_date=None, limit=50):
+                        start_date=None, end_date=None, limit=50,
+                        min_amount=None, max_amount=None):
     sql = ("SELECT id, date, description, amount, type, category "
            "FROM transactions WHERE 1=1")
     params = []
@@ -75,10 +76,15 @@ def search_transactions(conn, keyword=None, category=None,
     if end_date:
         sql += " AND date <= ?"
         params.append(end_date)
+    if min_amount is not None:
+        sql += " AND ABS(amount) >= ?"
+        params.append(min_amount)
+    if max_amount is not None:
+        sql += " AND ABS(amount) <= ?"
+        params.append(max_amount)
     sql += " ORDER BY date LIMIT ?"
     params.append(min(limit, 200))  # hard cap so one call can't dump everything
     return [dict(r) for r in conn.execute(sql, params)]
-
 
 def monthly_summary(conn, month):
     """month is 'YYYY-MM'."""

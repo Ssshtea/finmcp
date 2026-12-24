@@ -18,6 +18,8 @@ CALLS = [
     ("search_transactions", {"category": "crypto"}),
     ("search_transactions", {"limit": 9999}),
     ("search_transactions", {"start_date": "2026-02-30"}),
+        ("monthly_summary", {"month": "2027-03"}),                  # should be error=True
+    ("search_transactions", {"min_amount": 5000, "limit": 5}),  # should return rows
 ]
 
 

@@ -1,16 +1,20 @@
 from contextlib import closing
 from pathlib import Path
+from datetime import date, timedelta
 
 from mcp.server.fastmcp import FastMCP
 
 from core import queries
 from core.db import get_connection, get_readonly_connection, load_csv
 from core.validation import (CATEGORIES, validate_category, validate_date,
-                             validate_limit, validate_month)
+                             validate_limit, validate_month, validate_amount)
 
 ROOT = Path(__file__).resolve().parent
 DB_PATH = ROOT / "finmcp.db"
 CSV_PATH = ROOT / "data" / "statement.csv"
+AS_OF = date(2026, 12, 1)  # fixed "today", so answers and evals are reproducible
+THIS_MONTH = AS_OF.strftime("%Y-%m")
+LAST_MONTH = (AS_OF - timedelta(days=1)).strftime("%Y-%m")
 
 mcp = FastMCP("FinMCP")
 
@@ -22,7 +26,17 @@ def _conn():
             load_csv(writer, CSV_PATH)
     return get_readonly_connection(DB_PATH)
 
-
+def _require_month_data(conn, month):
+    n = conn.execute(
+        "SELECT COUNT(*) FROM transactions WHERE strftime('%Y-%m', date) = ?",
+        (month,),
+    ).fetchone()[0]
+    if n == 0:
+        lo, hi = conn.execute(
+            "SELECT MIN(date), MAX(date) FROM transactions"
+        ).fetchone()
+        raise ValueError(f"No transactions exist for {month}. The data covers {lo} to {hi}.")
+    
 @mcp.tool()
 def search_transactions(
     keyword: str | None = None,
@@ -30,32 +44,44 @@ def search_transactions(
     start_date: str | None = None,
     end_date: str | None = None,
     limit: int = 20,
+    min_amount: float | None = None,
+    max_amount: float | None = None,
 ) -> list[dict]:
     """Search bank transactions. All filters are optional and combined with AND.
     keyword matches the description text (e.g. 'Swiggy'). category is one of:
     food, groceries, transport, shopping, bills, subscriptions, income, other.
-    Dates use YYYY-MM-DD. Amounts are negative for debits and positive for credits.
-    Returns at most `limit` rows (1 to 200), oldest first."""
+    Dates use YYYY-MM-DD. min_amount and max_amount filter by the size of the
+    amount in rupees, ignoring sign (min_amount=5000 finds transactions of 5000
+    or more). Amounts are negative for debits and positive for credits.
+    Returns at most `limit` rows, oldest first. Use the default of 20 unless the
+    user explicitly asks for everything, because large limits use a lot of context."""
     if keyword is not None and len(keyword) > 100:
         raise ValueError("keyword must be at most 100 characters")
     validate_category(category)
     validate_date(start_date, "start_date")
     validate_date(end_date, "end_date")
     validate_limit(limit)
+    validate_amount(min_amount, "min_amount")
+    validate_amount(max_amount, "max_amount")
     if start_date and end_date and start_date > end_date:
         raise ValueError("start_date must not be after end_date")
+    if min_amount is not None and max_amount is not None and min_amount > max_amount:
+        raise ValueError("min_amount must not be greater than max_amount")
     with closing(_conn()) as conn:
         return queries.search_transactions(
-            conn, keyword, category, start_date, end_date, limit
+            conn, keyword, category, start_date, end_date, limit,
+            min_amount, max_amount,
         )
 
 
 @mcp.tool()
 def monthly_summary(month: str) -> dict:
     """Total income and total spending for one month, with spending broken down
-    by category. month must be formatted YYYY-MM, for example '2026-10'."""
+    by category. month must be formatted YYYY-MM, for example '2026-10'.
+    Returns an error if the data has no transactions for that month."""
     validate_month(month)
     with closing(_conn()) as conn:
+        _require_month_data(conn, month)
         return queries.monthly_summary(conn, month)
 
 
@@ -67,8 +93,9 @@ def compare_months(month: str, baseline_month: str) -> dict:
     validate_month(month)
     validate_month(baseline_month)
     with closing(_conn()) as conn:
+        _require_month_data(conn, month)
+        _require_month_data(conn, baseline_month)
         return queries.compare_months(conn, month, baseline_month)
-
 
 @mcp.tool()
 def find_subscriptions() -> list[dict]:
@@ -99,6 +126,8 @@ def data_info() -> str:
         f"Categories: {', '.join(CATEGORIES)}.\n"
         "Debits have negative amounts and credits positive amounts.\n"
         "Months are written YYYY-MM and dates YYYY-MM-DD."
+        f"Today's date is {AS_OF.isoformat()}. 'This month' is {THIS_MONTH} and "
+        f"'last month' is {LAST_MONTH}.\n"
     )
 
 

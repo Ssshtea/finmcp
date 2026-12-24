@@ -81,3 +81,9 @@ def test_readonly_connection_blocks_writes(tmp_path):
     with pytest.raises(sqlite3.OperationalError):
         ro.execute("DELETE FROM transactions")
     ro.close()
+
+def test_search_by_amount(conn):
+    big = search_transactions(conn, category="shopping", min_amount=5000)
+    assert len(big) == 1 and big[0]["amount"] == -45000
+    small = search_transactions(conn, category="subscriptions", max_amount=200)
+    assert len(small) == 11  # Spotify, 11 months
