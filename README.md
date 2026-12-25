@@ -86,7 +86,7 @@ python scripts/tool_probe.py        # asks an LLM 16 questions and checks which 
 - [x] MCP server with 5 tools and a resource
 - [x] Input validation, read-only DB access, no-data errors
 - [x] LLM bridge (Gemini and Groq) and tool-selection probe
-- [ ] Agent loop with multi-step tool use and conversation memory
+- [x] Agent loop with multi-step tool use and conversation memory
 - [ ] Web chat UI
 - [ ] Evaluation suite (40 questions with known answers) and accuracy tracking
 - [ ] Prompt-injection attack set and defenses, with before/after results
