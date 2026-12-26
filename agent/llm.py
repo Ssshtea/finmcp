@@ -23,14 +23,18 @@ def make_client():
     return AsyncOpenAI(base_url=base_url, api_key=os.environ[key_var]), model, name
 
 
+RETRYABLE = (openai.RateLimitError, openai.APIConnectionError,
+             openai.APITimeoutError, openai.InternalServerError)
+
+
 async def chat(client, model, **kwargs):
-    """One chat call that waits and retries when a free tier rate-limits us."""
+    """One chat call that waits and retries on rate limits, network blips, and 5xx errors."""
     for attempt in range(4):
         try:
             return await client.chat.completions.create(model=model, **kwargs)
-        except openai.RateLimitError:
+        except RETRYABLE as e:
             if attempt == 3:
                 raise
             wait = 5 * 3 ** attempt  # 5s, 15s, 45s
-            print(f"  rate limited, waiting {wait}s...")
+            print(f"  {type(e).__name__}, waiting {wait}s...")
             await asyncio.sleep(wait)

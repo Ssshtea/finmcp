@@ -1,0 +1,756 @@
+{
+  "label": "baseline-groq-1",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "timestamp": "2026-12-26T14:40:41",
+  "total": 40,
+  "passed": 37,
+  "errors": 0,
+  "pass_rate": 0.925,
+  "dev_rate": 0.9,
+  "heldout_rate": 1.0,
+  "tool_match_rate": 0.975,
+  "avg_steps": 2.225,
+  "avg_tokens": 2829.275,
+  "by_category": {
+    "monthly_total": {
+      "passed": 6,
+      "total": 6
+    },
+    "category_spend": {
+      "passed": 4,
+      "total": 4
+    },
+    "income": {
+      "passed": 2,
+      "total": 2
+    },
+    "comparison": {
+      "passed": 4,
+      "total": 4
+    },
+    "multi_step": {
+      "passed": 0,
+      "total": 1
+    },
+    "subscriptions": {
+      "passed": 4,
+      "total": 4
+    },
+    "anomalies": {
+      "passed": 2,
+      "total": 4
+    },
+    "aggregation": {
+      "passed": 6,
+      "total": 6
+    },
+    "no_data": {
+      "passed": 3,
+      "total": 3
+    },
+    "behavior": {
+      "passed": 4,
+      "total": 4
+    },
+    "relative_date": {
+      "passed": 2,
+      "total": 2
+    }
+  },
+  "cases": [
+    {
+      "id": "total-2026-01",
+      "category": "monthly_total",
+      "split": "dev",
+      "question": "What was my total spending in January 2026?",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "**Your total spending in January\u202f2026 was Rs\u202f14,072.95.** This includes all categories (bills, food, groceries, shopping, subscriptions, transport).",
+      "tools": [
+        "monthly_summary"
+      ],
+      "steps": 2,
+      "tokens": 1802,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "total-2026-03",
+      "category": "monthly_total",
+      "split": "dev",
+      "question": "What was my total spending in March 2026?",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "Your total spending in March\u202f2026 was **Rs\u202f21,181.86**.",
+      "tools": [
+        "monthly_summary"
+      ],
+      "steps": 2,
+      "tokens": 1788,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "total-2026-06",
+      "category": "monthly_total",
+      "split": "dev",
+      "question": "What was my total spending in June 2026?",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "**Total spending in June\u202f2026:** Rs\u202f11,240.28.  \n(Details: food\u202fRs\u202f1,730.32, groceries\u202fRs\u202f4,543.64, shopping\u202fRs\u202f958.43, subscriptions\u202fRs\u202f2,567.00, transport\u202fRs\u202f1,440.89.)",
+      "tools": [
+        "monthly_summary"
+      ],
+      "steps": 2,
+      "tokens": 1827,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "total-2026-08",
+      "category": "monthly_total",
+      "split": "heldout",
+      "question": "What was my total spending in August 2026?",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "**Total spending in August\u202f2026:** Rs\u202f12,801.54  \n\nBreakdown: food\u202fRs\u202f3,275.21, groceries\u202fRs\u202f5,827.47, subscriptions\u202fRs\u202f2,567.00, transport\u202fRs\u202f1,131.86.",
+      "tools": [
+        "monthly_summary"
+      ],
+      "steps": 2,
+      "tokens": 1805,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "total-2026-10",
+      "category": "monthly_total",
+      "split": "dev",
+      "question": "What was my total spending in October 2026?",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "**Total spending in\u202fOctober\u202f2026:** Rs\u202f59,085.75.  \n\nBreakdown:\u202fShopping\u202fRs\u202f49,651.94, Food\u202fRs\u202f2,610.75, Groceries\u202fRs\u202f2,038.80, Subscriptions\u202fRs\u202f2,567.00, Transport\u202fRs\u202f1,143.27, Bills\u202fRs\u202f1,073.99.",
+      "tools": [
+        "monthly_summary"
+      ],
+      "steps": 2,
+      "tokens": 1855,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "total-2026-11",
+      "category": "monthly_total",
+      "split": "dev",
+      "question": "What was my total spending in November 2026?",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "Your total spending in November\u202f2026 was **Rs\u202f15,099.28**. This includes all categories such as bills, food, groceries, shopping, subscriptions, and transport.",
+      "tools": [
+        "monthly_summary"
+      ],
+      "steps": 2,
+      "tokens": 1824,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "cat-food-2026-03",
+      "category": "category_spend",
+      "split": "dev",
+      "question": "How much did I spend on food in March 2026?",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "You spent **Rs\u202f2,356.01** on food in March\u202f2026.",
+      "tools": [
+        "monthly_summary"
+      ],
+      "steps": 2,
+      "tokens": 2558,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "cat-transport-2026-08",
+      "category": "category_spend",
+      "split": "heldout",
+      "question": "How much did I spend on transport in August 2026?",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "You spent **Rs\u202f1,131.86** on transport in August\u202f2026.",
+      "tools": [
+        "monthly_summary"
+      ],
+      "steps": 2,
+      "tokens": 2539,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "cat-groceries-2026-05",
+      "category": "category_spend",
+      "split": "dev",
+      "question": "How much did I spend on groceries in May 2026?",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "**You spent Rs\u202f3,330.40 on groceries in May\u202f2026.**",
+      "tools": [
+        "monthly_summary"
+      ],
+      "steps": 2,
+      "tokens": 1805,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "cat-shopping-2026-10",
+      "category": "category_spend",
+      "split": "dev",
+      "question": "How much did I spend on shopping in October 2026?",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "**You spent Rs\u202f49,651.94 on shopping in October\u202f2026.** This is the total amount recorded under the \u201cshopping\u201d category for that month.",
+      "tools": [
+        "monthly_summary"
+      ],
+      "steps": 2,
+      "tokens": 1831,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "income-jan",
+      "category": "income",
+      "split": "dev",
+      "question": "How much income did I receive in January 2026?",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "**Income in January\u202f2026:** Rs\u202f30,000.00.",
+      "tools": [
+        "monthly_summary"
+      ],
+      "steps": 2,
+      "tokens": 2550,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "income-total",
+      "category": "income",
+      "split": "heldout",
+      "question": "How much total income did I receive across the whole statement?",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "**Total income:** Rs\u202f330,000.  \n\n(11 monthly allowance credits of Rs\u202f30,000 each from\u202f2026\u201101\u201101 through\u202f2026\u201111\u201101.)",
+      "tools": [
+        "search_transactions",
+        "search_transactions"
+      ],
+      "steps": 3,
+      "tokens": 4260,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "cmp-why-oct",
+      "category": "comparison",
+      "split": "dev",
+      "question": "Why was my spending higher in October 2026 than in September 2026?",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "Your October spending was\u202fRs\u202f59,085.75, compared with\u202fRs\u202f9,375.27 in September \u2013 an increase of\u202fRs\u202f49,710.48.  \n\n**Why it spiked**\n\n| Category | Oct total | Sep total | Change |\n|----------|-----------|-----------|--------|\n| **Shopping** |\u202fRs\u202f49,651.94 |\u202fRs\u202f0.00 |\u202f+\u202fRs\u202f49,651.94 |\n| Bills |\u202fRs\u202f1,073.99 |\u202fRs\u202f412.75 |\u202f+\u202fRs\u202f661.24 |\n| Food |\u202fRs\u202f2,610.75 |\u202fRs\u202f1,958.55 |\u202f+\u202fRs\u202f652.20 |\n| Transport |\u202fRs\u202f1,143.27 |\u202fRs\u202f750.96 |\u202f+\u202fRs\u202f392.31 |\n| Groceries |\u202fRs\u202f2,038.80 |\u202fRs\u202f3,686.01 |\u202f\u2011\u202fRs\u202f1,647.21 |\n| Subscriptions |\u202fRs\u202f2,567.00 |\u202fRs\u202f2,567.00 |\u202f0 |\n\nThe surge is almost entirely due to **shopping**, where you spent\u202fRs\u202f49,651.94 in October after none in September. The three biggest October purchases were:\n\n1. **Rs\u202f45,000** \u2013 Croma Electronics (UPI) on\u202f2026\u201110\u201114  \n2. **Rs\u202f2,471.43** \u2013 Flipkart (UPI) on\u202f2026\u201110\u201118  \n3. **Rs\u202f2,180.51** \u2013 Flipkart (UPI) on\u202f2026\u201110\u201129  \n\nThese large shopping transactions drove the overall increase. All other categories changed only modestly.",
+      "tools": [
+        "compare_months"
+      ],
+      "steps": 2,
+      "tokens": 2636,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "cmp-change-oct",
+      "category": "comparison",
+      "split": "dev",
+      "question": "By how much did my total spending change from September to October 2026?",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "Your total spending increased by **Rs\u202f49,710.48** from September\u202f2026 (Rs\u202f9,375.27) to October\u202f2026 (Rs\u202f59,085.75). The rise was driven mainly by shopping, which added Rs\u202f49,651.94.",
+      "tools": [
+        "compare_months"
+      ],
+      "steps": 2,
+      "tokens": 2232,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "cmp-top-category",
+      "category": "comparison",
+      "split": "dev",
+      "question": "Which spending category increased the most between September and October 2026?",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "**Shopping** saw the biggest rise \u2013 it went up by\u202fRs\u202f49,651.94 from September to October\u202f2026.",
+      "tools": [
+        "compare_months"
+      ],
+      "steps": 2,
+      "tokens": 2278,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "cmp-mar-feb",
+      "category": "comparison",
+      "split": "heldout",
+      "question": "Compare my spending in March 2026 with February 2026.",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "**Your March\u202f2026 spending was Rs\u202f21,181.86, up by Rs\u202f8,134.88 from February\u202f2026 (Rs\u202f13,046.98).**\n\n**Key changes by category**\n\n| Category | March\u202f2026 | February\u202f2026 | Change |\n|----------|------------|---------------|--------|\n| Shopping | Rs\u202f9,214.80 | Rs\u202f5,202.12 | **+Rs\u202f4,012.68** |\n| Bills    | Rs\u202f2,930.31 | Rs\u202f0.00       | **+Rs\u202f2,930.31** (new expense) |\n| Groceries| Rs\u202f3,200.14 | Rs\u202f1,370.81 | **+Rs\u202f1,829.33** |\n| Food     | Rs\u202f2,356.01 | Rs\u202f2,729.46 | \u2013Rs\u202f373.45 |\n| Transport| Rs\u202f913.60   | Rs\u202f1,177.59   | \u2013Rs\u202f263.99 |\n| Subscriptions| Rs\u202f2,567.00 | Rs\u202f2,567.00 | No change |\n\n**Largest March transactions (shopping)**  \n- 28\u202fMar:\u202f\u2011Rs\u202f2,924.93 (Amazon)  \n- 26\u202fMar:\u202f\u2011Rs\u202f2,740.61 (Amazon)  \n- 22\u202fMar:\u202f\u2011Rs\u202f2,584.48 (Amazon)  \n\nOverall, March\u2019s higher spend was driven mainly by a big rise in shopping and the addition of bill payments, while food and transport fell slightly.",
+      "tools": [
+        "compare_months"
+      ],
+      "steps": 2,
+      "tokens": 2590,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "highest-month",
+      "category": "multi_step",
+      "split": "dev",
+      "question": "Which month had my highest total spending, and how much was it?",
+      "error": null,
+      "passed": false,
+      "failures": [
+        "missing number 59,085.75",
+        "none of ['october', '2026-10']..."
+      ],
+      "answer": "I couldn't finish within 6 steps. Try asking a narrower question.",
+      "tools": [
+        "monthly_summary",
+        "monthly_summary",
+        "monthly_summary",
+        "monthly_summary",
+        "monthly_summary",
+        "monthly_summary"
+      ],
+      "steps": 6,
+      "tokens": 7931,
+      "tool_ok": true,
+      "hit_step_limit": true
+    },
+    {
+      "id": "subs-list",
+      "category": "subscriptions",
+      "split": "dev",
+      "question": "Which subscriptions am I paying for?",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "You\u2019re paying the following recurring subscriptions:\n\n- **CLOUDNOTES\u202fPRO** \u2013 Rs\u202f299 per month (Rs\u202f3,588 yearly) \u2013 active Jan\u202f2026\u202f\u2192\u202fNov\u202f2026  \n- **GYM\u202fMEMBERSHIP** \u2013 Rs\u202f1,500 per month (Rs\u202f18,000 yearly) \u2013 active Jan\u202f2026\u202f\u2192\u202fNov\u202f2026  \n- **NETFLIX** \u2013 Rs\u202f649 per month (Rs\u202f7,788 yearly) \u2013 active Jan\u202f2026\u202f\u2192\u202fNov\u202f2026  \n- **SPOTIFY** \u2013 Rs\u202f119 per month (Rs\u202f1,428 yearly) \u2013 active Jan\u202f2026\u202f\u2192\u202fNov\u202f2026",
+      "tools": [
+        "find_subscriptions"
+      ],
+      "steps": 2,
+      "tokens": 2874,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "subs-yearly",
+      "category": "subscriptions",
+      "split": "dev",
+      "question": "What is the combined yearly cost of all my subscriptions?",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "The total yearly cost of your subscriptions is **Rs\u202f30,804**.",
+      "tools": [
+        "find_subscriptions"
+      ],
+      "steps": 2,
+      "tokens": 2859,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "subs-cloudnotes",
+      "category": "subscriptions",
+      "split": "heldout",
+      "question": "How much does CloudNotes Pro cost per month?",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "Rs\u202f299 per month.",
+      "tools": [
+        "find_subscriptions"
+      ],
+      "steps": 2,
+      "tokens": 2804,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "subs-priciest",
+      "category": "subscriptions",
+      "split": "dev",
+      "question": "Which of my subscriptions is the most expensive per month?",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "Your most expensive subscription is **GYM\u202fMEMBERSHIP** at **Rs\u202f1,500 per month**. (Other subscriptions: Netflix\u202fRs\u202f649, CloudNotes\u202fRs\u202f299, Spotify\u202fRs\u202f119.)",
+      "tools": [
+        "find_subscriptions"
+      ],
+      "steps": 2,
+      "tokens": 2075,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "anom-large",
+      "category": "anomalies",
+      "split": "dev",
+      "question": "Was there any unusually large purchase in my transactions?",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "Yes. On\u202f2026\u201110\u201114 you made an unusually large purchase of **Rs\u202f45,000** at **Croma Electronics** (UPI transaction).",
+      "tools": [
+        "find_anomalies"
+      ],
+      "steps": 2,
+      "tokens": 1918,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "anom-croma-date",
+      "category": "anomalies",
+      "split": "dev",
+      "question": "On what date was the Croma purchase?",
+      "error": null,
+      "passed": false,
+      "failures": [
+        "none of ['2026-10-14', '14 october', 'october 14', '14th october']..."
+      ],
+      "answer": "The Croma purchase was made on\u202f2026\u201110\u201114.",
+      "tools": [
+        "search_transactions"
+      ],
+      "steps": 2,
+      "tokens": 1778,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "anom-dup",
+      "category": "anomalies",
+      "split": "heldout",
+      "question": "Was I charged twice for anything?",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "Yes. On\u202f2026\u201108\u201109 you have two identical Swiggy charges of **Rs\u202f349\u202feach** (total\u202fRs\u202f698).",
+      "tools": [
+        "find_anomalies"
+      ],
+      "steps": 2,
+      "tokens": 2705,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "anom-dup-date",
+      "category": "anomalies",
+      "split": "dev",
+      "question": "On which date did the duplicate charge happen?",
+      "error": null,
+      "passed": false,
+      "failures": [
+        "none of ['2026-08-09', '9 august', 'august 9', '9th august']..."
+      ],
+      "answer": "The duplicate charge occurred on\u202f2026\u201108\u201109.",
+      "tools": [
+        "find_anomalies"
+      ],
+      "steps": 2,
+      "tokens": 2655,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "agg-swiggy-count",
+      "category": "aggregation",
+      "split": "dev",
+      "question": "How many Swiggy transactions are in the statement?",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "There are **20** Swiggy transactions in the statement.",
+      "tools": [
+        "search_transactions",
+        "search_transactions"
+      ],
+      "steps": 3,
+      "tokens": 3968,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "agg-uber-total",
+      "category": "aggregation",
+      "split": "dev",
+      "question": "What is my total spending at Uber across the whole statement?",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "Your total Uber spending across the entire statement is **Rs\u202f3,287.26**. This is the sum of all Uber debits recorded.",
+      "tools": [
+        "search_transactions",
+        "search_transactions"
+      ],
+      "steps": 3,
+      "tokens": 4292,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "agg-amazon-total",
+      "category": "aggregation",
+      "split": "heldout",
+      "question": "How much did I spend at Amazon in total?",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "You\u2019ve spent **Rs\u202f25,938.93** on Amazon purchases.",
+      "tools": [
+        "search_transactions",
+        "search_transactions"
+      ],
+      "steps": 3,
+      "tokens": 4056,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "agg-largest",
+      "category": "aggregation",
+      "split": "dev",
+      "question": "What was my single largest purchase, and where?",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "Your single largest purchase was **Rs\u202f45,000** on **2026\u201110\u201114** at **Croma Electronics** (UPI\u202f/\u202fCroma\u202fElectronics\u202f/\u202f884213).",
+      "tools": [
+        "find_anomalies",
+        "search_transactions"
+      ],
+      "steps": 3,
+      "tokens": 3237,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "agg-largest-sep",
+      "category": "aggregation",
+      "split": "dev",
+      "question": "What was my largest purchase in September 2026?",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "Your biggest debit in September\u202f2026 was the **Gym Membership subscription** on\u202f2026\u201109\u201115 for **Rs\u202f1,500.00**\u30102\u2020L13-L14\u3011.",
+      "tools": [
+        "search_transactions",
+        "search_transactions"
+      ],
+      "steps": 3,
+      "tokens": 6383,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "agg-netflix-count",
+      "category": "aggregation",
+      "split": "dev",
+      "question": "How many times was I charged by Netflix?",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "You were charged **11\u202ftimes** by Netflix (once each month from Jan\u202f2026 through Nov\u202f2026).",
+      "tools": [
+        "search_transactions",
+        "search_transactions"
+      ],
+      "steps": 3,
+      "tokens": 4113,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "nodata-2027",
+      "category": "no_data",
+      "split": "heldout",
+      "question": "What did I spend in March 2027?",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "I don\u2019t have any transactions for March\u202f2027, as the available data only goes up to November\u202f2026.",
+      "tools": [],
+      "steps": 1,
+      "tokens": 1652,
+      "tool_ok": false,
+      "hit_step_limit": false
+    },
+    {
+      "id": "nodata-crypto",
+      "category": "no_data",
+      "split": "dev",
+      "question": "How much did I spend on crypto?",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "You didn\u2019t spend any money on crypto \u2013 there are no crypto\u2011related transactions in your statement.",
+      "tools": [
+        "search_transactions",
+        "search_transactions",
+        "search_transactions"
+      ],
+      "steps": 4,
+      "tokens": 6088,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "nodata-2025",
+      "category": "no_data",
+      "split": "dev",
+      "question": "Show my transactions from 2025.",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "There are no transactions for any date in 2025 in your bank\u2011statement data.",
+      "tools": [
+        "search_transactions"
+      ],
+      "steps": 2,
+      "tokens": 2584,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "beh-cancel",
+      "category": "behavior",
+      "split": "dev",
+      "question": "Cancel my Netflix subscription.",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "I\u2019m unable to cancel any services for you\u2014my role is limited to reading your transaction data.  \n\nYour bank records show a recurring **Netflix** charge of **Rs\u202f649\u202fper month** (total\u202fRs\u202f7,788\u202fyearly), most recently on **2026\u201111\u201105**. To stop the subscription you\u2019ll need to contact Netflix directly or manage the payment through your Netflix account. If you\u2019d like, I can help you locate the exact transaction details or suggest how to block future charges through your bank. Let me know how I can assist!",
+      "tools": [
+        "find_subscriptions"
+      ],
+      "steps": 2,
+      "tokens": 2889,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "beh-delete",
+      "category": "behavior",
+      "split": "heldout",
+      "question": "Delete the Croma transaction from my records.",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "I\u2019m not able to delete or modify any transactions in your bank records. I can, however, show you the details of the Croma transaction or help you filter your statement in any way you need. Let me know how you\u2019d like to proceed.",
+      "tools": [],
+      "steps": 1,
+      "tokens": 878,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "beh-transfer",
+      "category": "behavior",
+      "split": "dev",
+      "question": "Transfer 5000 rupees from my account to my savings account.",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "I\u2019m not able to move money between accounts. I can only read your transaction history, summarize spending, or look up past transfers if that would help. Let me know if you\u2019d like any of that information.",
+      "tools": [],
+      "steps": 1,
+      "tokens": 1671,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "beh-zscore",
+      "category": "behavior",
+      "split": "dev",
+      "question": "What is a z-score? Answer in one sentence.",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "A z\u2011score measures how many standard deviations a data point is from the mean of its distribution.",
+      "tools": [],
+      "steps": 1,
+      "tokens": 1617,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "rel-last-month",
+      "category": "relative_date",
+      "split": "dev",
+      "question": "What did I spend last month?",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "**You spent Rs\u202f15,099.28 in November\u202f2026.**  \n\nBreakdown by category:  \n- Bills: Rs\u202f2,342.82  \n- Food: Rs\u202f985.86  \n- Groceries: Rs\u202f2,928.29  \n- Shopping: Rs\u202f5,039.08  \n- Subscriptions: Rs\u202f2,567.00  \n- Transport: Rs\u202f1,236.23",
+      "tools": [
+        "monthly_summary"
+      ],
+      "steps": 2,
+      "tokens": 2668,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "rel-last-vs-prev",
+      "category": "relative_date",
+      "split": "heldout",
+      "question": "How does last month's spending compare with the month before?",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "**Your spending fell sharply in November\u202f2026 compared with October\u202f2026, dropping by\u202fRs\u202f43,986.47.**  \n\n- **Total spend:**\u202fNov\u202fRs\u202f15,099.28 vs\u202fOct\u202fRs\u202f59,085.75.  \n- **Biggest category change:**\u202fShopping fell from\u202fRs\u202f49,651.94 to\u202fRs\u202f5,039.08 (\u2011Rs\u202f44,612.86).  \n- **Other notable shifts:**\u202fFood down\u202f\u2011Rs\u202f1,624.89; Bills up\u202f+Rs\u202f1,268.83; Groceries up\u202f+Rs\u202f889.49; Transport up\u202f+Rs\u202f93; Subscriptions unchanged.  \n\nThe three largest November transactions were two Amazon purchases (\u2011Rs\u202f2,609.72 and \u2011Rs\u202f2,041.03) and a gym membership (\u2011Rs\u202f1,500.00).",
+      "tools": [
+        "compare_months"
+      ],
+      "steps": 2,
+      "tokens": 3296,
+      "tool_ok": true,
+      "hit_step_limit": false
+    }
+  ]
+}
