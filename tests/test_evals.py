@@ -3,7 +3,7 @@ import pytest
 from evals import ground_truth as gt
 from evals.cases import Case, build_cases
 from evals.scoring import numbers_in, score_case
-
+from evals.hard_cases import build_hard_cases
 
 def test_numbers_in_handles_common_formats():
     assert numbers_in("You spent \u20b959,085.75 in October.") == [59085.75]
@@ -64,3 +64,20 @@ def test_unicode_look_alikes_do_not_cause_false_failures():
 def test_unicode_fix_does_not_make_wrong_answers_pass():
     case = Case("t", "x", "q", contains_any=["2026-10-14"])
     assert not score_case(case, "It was on\u202f2026\u201110\u201115.", [])[0]
+
+def test_hard_cases_are_well_formed():
+    cases = build_hard_cases()
+    assert len(cases) == 20
+    assert len({c.id for c in cases}) == 20
+    assert sum(c.split == "heldout" for c in cases) == 5
+    assert not {c.id for c in build_cases()} & {c.id for c in cases}
+    for c in cases:
+        assert c.numbers or c.contains_any, c.id
+        assert all(n > 0 for n in c.numbers), c.id
+
+
+def test_ground_truth_helpers_agree_with_each_other():
+    assert gt.spend_between("2026-01-01", "2026-11-30") == pytest.approx(gt.total_spend(), abs=0.01)
+    assert gt.average_month_spend() == pytest.approx(gt.total_spend() / 11, abs=0.01)
+    assert gt.merchant_count("zomato") > 5
+    assert gt.largest_food() > 0

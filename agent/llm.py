@@ -20,7 +20,8 @@ def make_client():
     name = os.getenv("LLM_PROVIDER", "gemini")
     base_url, key_var, default_model = PROVIDERS[name]
     model = os.getenv(f"{name.upper()}_MODEL", default_model)  # CHANGE 2: per-provider
-    return AsyncOpenAI(base_url=base_url, api_key=os.environ[key_var]), model, name
+    return AsyncOpenAI(base_url=base_url, api_key=os.environ[key_var],
+                       timeout=90.0, max_retries=1), model, name
 
 
 RETRYABLE = (openai.RateLimitError, openai.APIConnectionError,

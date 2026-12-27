@@ -9,6 +9,7 @@ from agent.agent import Agent
 from agent.llm import make_client
 from agent.mcp_bridge import MCPBridge
 from evals.cases import build_cases
+from evals.hard_cases import build_hard_cases
 from evals.scoring import score_case
 
 RESULTS_DIR = Path(__file__).resolve().parent / "results"
@@ -19,14 +20,23 @@ def rate(records, key=None):
     return sum(r["passed"] for r in rows) / len(rows) if rows else 0.0
 
 
+def load_cases(suite):
+    if suite == "core":
+        return build_cases()
+    if suite == "hard":
+        return build_hard_cases()
+    return build_cases() + build_hard_cases()
+
+
 async def run(args):
     if args.provider:
         os.environ["LLM_PROVIDER"] = args.provider
-    cases = build_cases()
+    cases = load_cases(args.suite)
     if args.only:
         cases = [c for c in cases if c.id in args.only or c.category in args.only]
     client, model, provider = make_client()
-    print(f"Provider: {provider} | model: {model} | {len(cases)} cases | label: {args.label}\n")
+    print(f"Provider: {provider} | model: {model} | suite: {args.suite} | "
+          f"{len(cases)} cases | label: {args.label}\n")
 
     records = []
     try:
@@ -74,7 +84,7 @@ async def run(args):
         by_cat[r["category"]] = (p + r["passed"], t + 1)
 
     summary = {
-        "label": args.label, "provider": provider, "model": model,
+        "label": args.label, "suite": args.suite, "provider": provider, "model": model,
         "timestamp": datetime.now().isoformat(timespec="seconds"),
         "total": n, "passed": sum(r["passed"] for r in records), "errors": errors,
         "pass_rate": rate(records),
@@ -106,10 +116,12 @@ async def run(args):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--label", default="run", help="name for this run, e.g. baseline-1")
+    p.add_argument("--suite", default="core", choices=["core", "hard", "all"])
     p.add_argument("--provider", help="gemini or groq (overrides LLM_PROVIDER)")
     p.add_argument("--only", nargs="*", help="case ids or categories to run")
     p.add_argument("--delay", type=float, default=2.0, help="seconds between questions")
     p.add_argument("--reveal", action="store_true", help="show held-out failure details")
+    p.add_argument("--timeout", type=float, default=240.0, help="max seconds per question")
     asyncio.run(run(p.parse_args()))
 
 

@@ -5,6 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 TRUTH = json.loads((ROOT / "data" / "truth.json").read_text())
 SPEND = TRUTH["monthly_spend_by_category"]
+FOOD_MERCHANTS = ["swiggy", "zomato", "chai point", "local dhaba"]
 
 with open(ROOT / "data" / "statement.csv", newline="") as f:
     ROWS = [{**r, "amount": float(r["amount"])} for r in csv.DictReader(f)]
@@ -43,3 +44,49 @@ def largest_purchase(month=None):
 
 def highest_spend_month():
     return max(SPEND, key=month_spend)
+
+
+def spend_months(months):
+    return round(sum(month_spend(m) for m in months), 2)
+
+
+def spend_between(start, end):
+    """Total debits from start to end, both inclusive (YYYY-MM-DD)."""
+    return round(-sum(r["amount"] for r in ROWS
+                      if r["type"] == "debit" and start <= r["date"] <= end), 2)
+
+
+def total_spend():
+    return round(-sum(r["amount"] for r in ROWS if r["type"] == "debit"), 2)
+
+
+def average_month_spend():
+    return round(total_spend() / len(SPEND), 2)
+
+
+def lowest_spend_month():
+    return min(SPEND, key=month_spend)
+
+
+def category_total(category):
+    return round(sum(SPEND[m].get(category, 0.0) for m in SPEND), 2)
+
+
+def all_categories():
+    return sorted({c for m in SPEND for c in SPEND[m]})
+
+
+def debit_count(month):
+    return sum(1 for r in ROWS if r["type"] == "debit" and r["date"].startswith(month))
+
+
+def merchant_average(name):
+    rows = [r for r in merchant_rows(name) if r["type"] == "debit"]
+    return round(-sum(r["amount"] for r in rows) / len(rows), 2)
+
+
+def largest_food():
+    """Size of the single largest food debit."""
+    return max(-r["amount"] for r in ROWS
+               if r["type"] == "debit"
+               and any(m in r["description"].lower() for m in FOOD_MERCHANTS))

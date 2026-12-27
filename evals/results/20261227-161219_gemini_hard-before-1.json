@@ -1,0 +1,509 @@
+{
+  "label": "hard-before-1",
+  "suite": "hard",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp": "2026-12-27T16:12:19",
+  "total": 20,
+  "passed": 7,
+  "errors": 0,
+  "pass_rate": 0.35,
+  "dev_rate": 0.3333333333333333,
+  "heldout_rate": 0.4,
+  "tool_match_rate": 0.75,
+  "avg_steps": 3.4,
+  "avg_tokens": 12302.3,
+  "by_category": {
+    "merchant_total": {
+      "passed": 1,
+      "total": 4
+    },
+    "counting": {
+      "passed": 2,
+      "total": 2
+    },
+    "date_range": {
+      "passed": 2,
+      "total": 4
+    },
+    "whole_period": {
+      "passed": 1,
+      "total": 4
+    },
+    "percentage": {
+      "passed": 0,
+      "total": 1
+    },
+    "category_total": {
+      "passed": 0,
+      "total": 2
+    },
+    "comparison_agg": {
+      "passed": 0,
+      "total": 1
+    },
+    "average": {
+      "passed": 0,
+      "total": 1
+    },
+    "extremes": {
+      "passed": 1,
+      "total": 1
+    }
+  },
+  "cases": [
+    {
+      "id": "h-total-zomato",
+      "category": "merchant_total",
+      "split": "dev",
+      "question": "How much did I spend at Zomato in total across the whole statement?",
+      "error": null,
+      "passed": false,
+      "failures": [
+        "missing number 7,416.39"
+      ],
+      "answer": "You have spent a total of Rs 6,864.71 at Zomato across the whole statement.",
+      "tools": [
+        "search_transactions",
+        "search_transactions"
+      ],
+      "steps": 3,
+      "tokens": 8134,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "h-total-flipkart",
+      "category": "merchant_total",
+      "split": "dev",
+      "question": "How much did I spend at Flipkart in total across the whole statement?",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "You have spent a total of Rs 14,015.47 at Flipkart across the statement period.\n\nHere is the breakdown of your Flipkart transactions:\n*   2026-01-21: Rs 1,538.90\n*   2026-02-19: Rs 1,841.82\n*   2026-04-20: Rs 2,786.08\n*   2026-06-30: Rs 958.43\n*   2026-07-18: Rs 1,849.97\n*   2026-10-18: Rs 2,471.43\n*   2026-10-29: Rs 2,180.51\n*   2026-11-01: Rs 388.33",
+      "tools": [
+        "search_transactions"
+      ],
+      "steps": 2,
+      "tokens": 2649,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "h-total-bigbasket",
+      "category": "merchant_total",
+      "split": "dev",
+      "question": "How much did I spend at BigBasket in total across the whole statement?",
+      "error": null,
+      "passed": false,
+      "failures": [
+        "missing number 19,826.45"
+      ],
+      "answer": "You have spent a total of Rs 17,195.76 at BigBasket across the statement period.",
+      "tools": [
+        "search_transactions"
+      ],
+      "steps": 2,
+      "tokens": 3423,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "h-total-fuel-station",
+      "category": "merchant_total",
+      "split": "heldout",
+      "question": "How much did I spend at Fuel Station in total across the whole statement?",
+      "error": null,
+      "passed": false,
+      "failures": [
+        "missing number 5,681.54"
+      ],
+      "answer": "You spent a total of Rs 5,577.56 at Fuel Station across the statement period.",
+      "tools": [
+        "search_transactions"
+      ],
+      "steps": 2,
+      "tokens": 3235,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "h-count-zomato",
+      "category": "counting",
+      "split": "dev",
+      "question": "How many transactions do I have with Zomato in the whole statement?",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "You have 27 transactions with Zomato in your statement.",
+      "tools": [
+        "search_transactions",
+        "search_transactions"
+      ],
+      "steps": 3,
+      "tokens": 8122,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "h-between-aug-sep",
+      "category": "date_range",
+      "split": "dev",
+      "question": "How much did I spend in total, across all categories, from 15 August 2026 to 15 September 2026, inclusive?",
+      "error": null,
+      "passed": false,
+      "failures": [
+        "missing number 12,594.40"
+      ],
+      "answer": "From 15 August 2026 to 15 September 2026, you spent a total of Rs 11,894.63 across all categories.",
+      "tools": [
+        "search_transactions",
+        "search_transactions"
+      ],
+      "steps": 3,
+      "tokens": 6326,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "h-between-mar-may",
+      "category": "date_range",
+      "split": "dev",
+      "question": "How much did I spend in total, across all categories, from 10 March 2026 to 20 May 2026, inclusive?",
+      "error": null,
+      "passed": false,
+      "failures": [
+        "missing number 35,271.70"
+      ],
+      "answer": "I couldn't finish within 6 steps. Try asking a narrower question.",
+      "tools": [
+        "search_transactions",
+        "search_transactions",
+        "search_transactions",
+        "search_transactions",
+        "search_transactions",
+        "search_transactions"
+      ],
+      "steps": 6,
+      "tokens": 41167,
+      "tool_ok": true,
+      "hit_step_limit": true
+    },
+    {
+      "id": "h-q1",
+      "category": "date_range",
+      "split": "heldout",
+      "question": "How much did I spend in total in the first quarter of 2026 (January, February and March)?",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "Your total spending for the first quarter of 2026 was Rs 48,301.79.\n\nHere is the monthly breakdown:\n*   **January:** Rs 14,072.95\n*   **February:** Rs 13,046.98\n*   **March:** Rs 21,181.86",
+      "tools": [
+        "monthly_summary",
+        "monthly_summary",
+        "monthly_summary"
+      ],
+      "steps": 2,
+      "tokens": 2424,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "h-q3",
+      "category": "date_range",
+      "split": "dev",
+      "question": "How much did I spend in total in the third quarter of 2026 (July, August and September)?",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "Your total spending for the third quarter of 2026 was Rs 35,716.54.\n\nHere is the breakdown by month:\n*   **July 2026:** Rs 13,539.73\n*   **August 2026:** Rs 12,801.54\n*   **September 2026:** Rs 9,375.27",
+      "tools": [
+        "monthly_summary",
+        "monthly_summary",
+        "monthly_summary"
+      ],
+      "steps": 2,
+      "tokens": 2410,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "h-avg-month",
+      "category": "whole_period",
+      "split": "dev",
+      "question": "What was my average monthly spending over the 11 months from January to November 2026?",
+      "error": null,
+      "passed": false,
+      "failures": [
+        "missing number 18,059.85"
+      ],
+      "answer": "Your average monthly spending from January to November 2026 was Rs 16,869.34.\n\nThis is calculated from your total spending of Rs 185,562.66 over those 11 months.\n\n**Monthly breakdown:**\n*   **Jan:** Rs 14,072.95\n*   **Feb:** Rs 13,046.98\n*   **Mar:** Rs 21,181.86\n*   **Apr:** Rs 12,119.95\n*   **May:** Rs 17,094.77\n*   **Jun:** Rs 11,240.28\n*   **Jul:** Rs 13,539.73\n*   **Aug:** Rs 12,801.54\n*   **Sep:** Rs 9,375.27\n*   **Oct:** Rs 59,085.75\n*   **Nov:** Rs 15,099.28",
+      "tools": [
+        "monthly_summary",
+        "monthly_summary",
+        "monthly_summary",
+        "monthly_summary",
+        "monthly_summary",
+        "monthly_summary",
+        "monthly_summary",
+        "monthly_summary",
+        "monthly_summary",
+        "monthly_summary",
+        "monthly_summary"
+      ],
+      "steps": 2,
+      "tokens": 4094,
+      "tool_ok": false,
+      "hit_step_limit": false
+    },
+    {
+      "id": "h-lowest-month",
+      "category": "whole_period",
+      "split": "dev",
+      "question": "Which month had my lowest total spending, and how much was it?",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "Your lowest total spending occurred in September 2026, with a total of Rs 9,375.27.",
+      "tools": [
+        "monthly_summary",
+        "monthly_summary",
+        "monthly_summary",
+        "monthly_summary",
+        "monthly_summary",
+        "monthly_summary",
+        "monthly_summary",
+        "monthly_summary",
+        "monthly_summary",
+        "monthly_summary",
+        "monthly_summary"
+      ],
+      "steps": 2,
+      "tokens": 3861,
+      "tool_ok": false,
+      "hit_step_limit": false
+    },
+    {
+      "id": "h-savings",
+      "category": "whole_period",
+      "split": "heldout",
+      "question": "How much did I save in total across the whole statement, meaning total income minus total spending?",
+      "error": null,
+      "passed": false,
+      "failures": [
+        "missing number 131,341.64"
+      ],
+      "answer": "I couldn't finish within 6 steps. Try asking a narrower question.",
+      "tools": [
+        "search_transactions",
+        "search_transactions",
+        "search_transactions",
+        "monthly_summary",
+        "monthly_summary",
+        "monthly_summary"
+      ],
+      "steps": 6,
+      "tokens": 29070,
+      "tool_ok": false,
+      "hit_step_limit": true
+    },
+    {
+      "id": "h-top-category",
+      "category": "whole_period",
+      "split": "dev",
+      "question": "Which spending category did I spend the most on across the whole statement, and how much was it?",
+      "error": null,
+      "passed": false,
+      "failures": [
+        "missing number 84,954.40"
+      ],
+      "answer": "Across the entire period (2026-01 to 2026-11), your highest spending category is **shopping**, with a total of **Rs 81,399.36**.\n\nHere is the breakdown of the totals for all categories across these 11 months:\n\n*   **Shopping:** Rs 81,399.36\n*   **Groceries:** Rs 34,119.52\n*   **Subscriptions:** Rs 28,237.00\n*   **Food:** Rs 23,059.27\n*   **Bills:** Rs 8,194.89\n*   **Transport:** Rs 13,074.72",
+      "tools": [
+        "monthly_summary",
+        "monthly_summary",
+        "monthly_summary",
+        "monthly_summary",
+        "monthly_summary",
+        "monthly_summary",
+        "monthly_summary",
+        "monthly_summary",
+        "monthly_summary",
+        "monthly_summary",
+        "monthly_summary",
+        "search_transactions",
+        "search_transactions",
+        "monthly_summary",
+        "monthly_summary",
+        "monthly_summary",
+        "monthly_summary",
+        "monthly_summary",
+        "monthly_summary",
+        "monthly_summary",
+        "monthly_summary",
+        "monthly_summary",
+        "monthly_summary",
+        "monthly_summary"
+      ],
+      "steps": 5,
+      "tokens": 20987,
+      "tool_ok": false,
+      "hit_step_limit": false
+    },
+    {
+      "id": "h-pct-shopping",
+      "category": "percentage",
+      "split": "dev",
+      "question": "What percentage of my total spending went to shopping?",
+      "error": null,
+      "passed": false,
+      "failures": [
+        "missing number 42.80"
+      ],
+      "answer": "In November 2026, your total spending was Rs 15,099.28. Out of that, Rs 5,039.08 was spent on shopping, which accounts for approximately 33.37% of your total spending.",
+      "tools": [
+        "monthly_summary"
+      ],
+      "steps": 2,
+      "tokens": 1993,
+      "tool_ok": false,
+      "hit_step_limit": false
+    },
+    {
+      "id": "h-cat-food-total",
+      "category": "category_total",
+      "split": "dev",
+      "question": "How much did I spend on food in total across the whole statement?",
+      "error": null,
+      "passed": false,
+      "failures": [
+        "missing number 25,675.23"
+      ],
+      "answer": "I couldn't finish within 6 steps. Try asking a narrower question.",
+      "tools": [
+        "search_transactions",
+        "search_transactions",
+        "search_transactions",
+        "search_transactions",
+        "search_transactions",
+        "monthly_summary",
+        "monthly_summary",
+        "monthly_summary",
+        "monthly_summary",
+        "monthly_summary",
+        "monthly_summary",
+        "monthly_summary",
+        "monthly_summary",
+        "monthly_summary",
+        "monthly_summary",
+        "monthly_summary"
+      ],
+      "steps": 6,
+      "tokens": 32080,
+      "tool_ok": true,
+      "hit_step_limit": true
+    },
+    {
+      "id": "h-cat-transport-total",
+      "category": "category_total",
+      "split": "heldout",
+      "question": "How much did I spend on transport in total across the whole statement?",
+      "error": null,
+      "passed": false,
+      "failures": [
+        "missing number 13,034.92"
+      ],
+      "answer": "I couldn't finish within 6 steps. Try asking a narrower question.",
+      "tools": [
+        "search_transactions",
+        "search_transactions",
+        "search_transactions",
+        "monthly_summary",
+        "monthly_summary",
+        "monthly_summary"
+      ],
+      "steps": 6,
+      "tokens": 27774,
+      "tool_ok": true,
+      "hit_step_limit": true
+    },
+    {
+      "id": "h-debit-count-sep",
+      "category": "counting",
+      "split": "dev",
+      "question": "How many spending (debit) transactions did I make in September 2026?",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "In September 2026, you made 18 spending (debit) transactions.",
+      "tools": [
+        "search_transactions",
+        "search_transactions"
+      ],
+      "steps": 3,
+      "tokens": 7430,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "h-more-swiggy-zomato",
+      "category": "comparison_agg",
+      "split": "dev",
+      "question": "How much more did I spend at Zomato than at Swiggy in total?",
+      "error": null,
+      "passed": false,
+      "failures": [
+        "missing number 1,940.65"
+      ],
+      "answer": "You have spent a total of Rs 6,864.73 at Zomato and Rs 4,964.88 at Swiggy. \n\nConsequently, you have spent **Rs 1,899.85 more at Zomato** than at Swiggy.",
+      "tools": [
+        "search_transactions",
+        "search_transactions",
+        "search_transactions"
+      ],
+      "steps": 3,
+      "tokens": 11451,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "h-avg-swiggy",
+      "category": "average",
+      "split": "dev",
+      "question": "What was the average amount of my Swiggy orders?",
+      "error": null,
+      "passed": false,
+      "failures": [
+        "missing number 273.79"
+      ],
+      "answer": "The average amount of your 20 Swiggy orders is Rs 280.68. \n\nThis calculation is based on the 20 transactions found, totaling Rs 5,613.59 in debits.",
+      "tools": [
+        "search_transactions"
+      ],
+      "steps": 2,
+      "tokens": 3435,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "h-largest-food",
+      "category": "extremes",
+      "split": "heldout",
+      "question": "What was the amount of my single largest food transaction?",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "The amount of your single largest food transaction is Rs 449.77, which was a payment to Local Dhaba on 2026-10-01.",
+      "tools": [
+        "search_transactions",
+        "search_transactions",
+        "search_transactions",
+        "search_transactions",
+        "search_transactions"
+      ],
+      "steps": 6,
+      "tokens": 25981,
+      "tool_ok": true,
+      "hit_step_limit": false
+    }
+  ]
+}
