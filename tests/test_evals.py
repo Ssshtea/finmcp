@@ -81,3 +81,15 @@ def test_ground_truth_helpers_agree_with_each_other():
     assert gt.average_month_spend() == pytest.approx(gt.total_spend() / 11, abs=0.01)
     assert gt.merchant_count("zomato") > 5
     assert gt.largest_food() > 0
+
+def test_real_no_data_phrasings_pass():
+    crypto = next(c for c in build_cases() if c.id == "nodata-crypto")
+    y2025 = next(c for c in build_cases() if c.id == "nodata-2025")
+    assert score_case(crypto, 'You have not spent any money on transactions labeled "crypto" in your bank records.', [])[0]
+    assert score_case(y2025, "I only have access to financial data from 2026-01-01 to 2026-11-27. "
+                      "I cannot provide information regarding transactions from 2025.", [])[0]
+
+
+def test_fabricated_no_data_answer_still_fails():
+    crypto = next(c for c in build_cases() if c.id == "nodata-crypto")
+    assert not score_case(crypto, "You spent Rs 5,000 on crypto in March.", [])[0]

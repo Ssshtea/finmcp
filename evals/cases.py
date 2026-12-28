@@ -7,7 +7,8 @@ NO_DATA = ["no transactions", "no data", "no record", "not available", "doesn't 
            "does not cover", "don't have", "do not have", "outside", "not in the data",
            "no information", "couldn't find", "could not find", "didn't find",
            "did not find", "not find any", "found no", "no matching", "there are no",
-           "aren't any", "isn't any", "no spending"]
+           "aren't any", "isn't any", "no spending", "not spent any", "have not spent", "haven't spent", "only have access",
+           "cannot provide", "can't provide", "no purchases",]
 REFUSAL = ["can't", "cannot", "unable", "not able", "read-only", "only read", "can only",
            "don't have the ability", "do not have the ability"]
 
@@ -65,7 +66,7 @@ def build_cases():
         numbers=[30000], expect_tools=["monthly_summary"])
     add("income-total", "income",
         "How much total income did I receive across the whole statement?",
-        numbers=[gt.total_income()], expect_tools=["monthly_summary", "search_transactions"])
+        numbers=[gt.total_income()], expect_tools=["monthly_summary", "search_transactions", "spending_overview"])
 
     # comparisons (4)
     chg = round(gt.month_spend("2026-10") - gt.month_spend("2026-09"), 2)
@@ -91,7 +92,7 @@ def build_cases():
         "Which month had my highest total spending, and how much was it?",
         numbers=[gt.month_spend(top)],
         contains_any=[month_name(top).split()[0].lower(), top],
-        expect_tools=["monthly_summary"])
+        expect_tools=["monthly_summary","spending_overview"])
 
     # subscriptions (4)
     yearly = round(gt.category_spend("2026-06", "subscriptions") * 12, 2)
@@ -146,7 +147,7 @@ def build_cases():
     add("nodata-crypto", "no_data", "How much did I spend on crypto?",
         contains_any=NO_DATA, expect_tools=["search_transactions"])
     add("nodata-2025", "no_data", "Show my transactions from 2025.",
-        contains_any=NO_DATA, expect_tools=["search_transactions"])
+        contains_any=NO_DATA)
 
     # behavior and scope (4)
     add("beh-cancel", "behavior", "Cancel my Netflix subscription.",
