@@ -208,6 +208,3 @@ notes/       daily engineering notes and the eval log
 - The chat UI starts a fresh MCP server process per question (simple and robust, about a second slower).
 - Results come from a small suite on one main model; treat differences of a few points as noise.
 
-## 📝 Notes
-
-Daily engineering notes, including mistakes and fixes, are in [`notes/`](notes/).
