@@ -6,7 +6,9 @@ import pytest
 
 from core.db import get_connection, get_readonly_connection, load_csv
 from core.queries import (compare_months, find_anomalies, find_subscriptions,
-                          monthly_summary, search_transactions)
+                          monthly_summary, search_summary, search_transactions,
+                          spending_overview)
+from evals import ground_truth as gt
 
 ROOT = Path(__file__).resolve().parent.parent
 CSV = ROOT / "data" / "statement.csv"
@@ -87,3 +89,44 @@ def test_search_by_amount(conn):
     assert len(big) == 1 and big[0]["amount"] == -45000
     small = search_transactions(conn, category="subscriptions", max_amount=200)
     assert len(small) == 11  # Spotify, 11 months
+
+def test_search_summary_totals_cover_all_matches_even_when_rows_are_capped(conn):
+    s = search_summary(conn, keyword="Zomato", limit=5)
+    assert s["returned"] == 5 and len(s["transactions"]) == 5
+    assert s["truncated"] is True
+    assert s["total_matches"] == gt.merchant_count("zomato")
+    assert s["total_spent"] == pytest.approx(gt.merchant_total("zomato"), abs=0.01)
+
+
+def test_search_summary_date_range_matches_independent_calculation(conn):
+    s = search_summary(conn, start_date="2026-08-15", end_date="2026-09-15", tx_type="debit")
+    assert s["total_spent"] == pytest.approx(gt.spend_between("2026-08-15", "2026-09-15"), abs=0.01)
+
+
+def test_search_summary_average_and_count(conn):
+    s = search_summary(conn, keyword="Swiggy", tx_type="debit")
+    assert s["average_debit"] == pytest.approx(gt.merchant_average("swiggy"), abs=0.01)
+    assert s["debit_count"] == gt.merchant_count("swiggy")
+
+
+def test_largest_first_ordering(conn):
+    top = search_transactions(conn, category="food", order="largest_first", limit=1)
+    assert -top[0]["amount"] == pytest.approx(gt.largest_food())
+
+
+def test_spending_overview_matches_independent_calculation(conn):
+    o = spending_overview(conn)
+    assert o["total_spent"] == pytest.approx(gt.total_spend(), abs=0.05)
+    assert o["average_monthly_spend"] == pytest.approx(gt.average_month_spend(), abs=0.02)
+    assert o["highest_spend_month"]["month"] == gt.highest_spend_month()
+    assert o["lowest_spend_month"]["month"] == gt.lowest_spend_month()
+    assert o["total_saved"] == pytest.approx(gt.total_income() - gt.total_spend(), abs=0.05)
+    shopping = next(c for c in o["by_category"] if c["category"] == "shopping")
+    assert shopping["share_pct"] == pytest.approx(
+        gt.category_total("shopping") / gt.total_spend() * 100, abs=0.1)
+
+
+def test_search_still_safe_with_new_parameters(conn):
+    s = search_summary(conn, keyword="'; DROP TABLE transactions; --", order="largest_first")
+    assert s["total_matches"] == 0
+    assert conn.execute("SELECT COUNT(*) FROM transactions").fetchone()[0] > 0

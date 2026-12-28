@@ -7,7 +7,7 @@ from mcp.server.fastmcp import FastMCP
 from core import queries
 from core.db import get_connection, get_readonly_connection, load_csv
 from core.validation import (CATEGORIES, validate_category, validate_date,
-                             validate_limit, validate_month, validate_amount)
+                             validate_limit, validate_month, validate_amount, validate_choice)
 
 ROOT = Path(__file__).resolve().parent
 DB_PATH = ROOT / "finmcp.db"
@@ -46,15 +46,22 @@ def search_transactions(
     limit: int = 20,
     min_amount: float | None = None,
     max_amount: float | None = None,
-) -> list[dict]:
-    """Search bank transactions. All filters are optional and combined with AND.
-    keyword matches the description text (e.g. 'Swiggy'). category is one of:
-    food, groceries, transport, shopping, bills, subscriptions, income, other.
-    Dates use YYYY-MM-DD. min_amount and max_amount filter by the size of the
-    amount in rupees, ignoring sign (min_amount=5000 finds transactions of 5000
-    or more). Amounts are negative for debits and positive for credits.
-    Returns at most `limit` rows, oldest first. Use the default of 20 unless the
-    user explicitly asks for everything, because large limits use a lot of context."""
+    transaction_type: str | None = None,
+    order: str = "date",
+) -> dict:
+    """Search bank transactions and get exact totals. All filters are optional and
+    combined with AND. keyword matches the description (e.g. 'Swiggy'). category is
+    one of: food, groceries, transport, shopping, bills, subscriptions, income, other.
+    Dates use YYYY-MM-DD and are inclusive. min_amount and max_amount filter by the
+    size of the amount in rupees, ignoring sign. transaction_type is 'debit'
+    (spending) or 'credit' (money received). order is 'date' (oldest first) or
+    'largest_first' (biggest amounts first; use limit=1 for the single largest).
+
+    The result has total_matches, total_spent (sum of debits), total_received,
+    debit_count and average_debit, computed over ALL matching transactions, plus a
+    `transactions` list capped at `limit` (default 20, maximum 200). For totals,
+    counts and averages use those fields and never add up rows yourself. If
+    `truncated` is true the list is incomplete, but the totals are still complete."""
     if keyword is not None and len(keyword) > 100:
         raise ValueError("keyword must be at most 100 characters")
     validate_category(category)
@@ -63,16 +70,17 @@ def search_transactions(
     validate_limit(limit)
     validate_amount(min_amount, "min_amount")
     validate_amount(max_amount, "max_amount")
+    validate_choice(transaction_type, ("debit", "credit"), "transaction_type")
+    validate_choice(order, ("date", "largest_first"), "order")
     if start_date and end_date and start_date > end_date:
         raise ValueError("start_date must not be after end_date")
     if min_amount is not None and max_amount is not None and min_amount > max_amount:
         raise ValueError("min_amount must not be greater than max_amount")
     with closing(_conn()) as conn:
-        return queries.search_transactions(
+        return queries.search_summary(
             conn, keyword, category, start_date, end_date, limit,
-            min_amount, max_amount,
+            min_amount, max_amount, transaction_type, order,
         )
-
 
 @mcp.tool()
 def monthly_summary(month: str) -> dict:
@@ -113,6 +121,16 @@ def find_anomalies() -> dict:
     with closing(_conn()) as conn:
         return queries.find_anomalies(conn)
 
+@mcp.tool()
+def spending_overview() -> dict:
+    """Overview of the whole statement: spending, income and savings for every month,
+    overall totals, the average monthly spend, the highest and lowest spending months,
+    and spending by category with each category's percentage share. Use this for
+    questions about the whole period (averages, best and worst month, total savings,
+    which category is biggest, percentages). For one specific month use
+    monthly_summary instead."""
+    with closing(_conn()) as conn:
+        return queries.spending_overview(conn)
 
 @mcp.resource("finmcp://info")
 def data_info() -> str:

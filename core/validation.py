@@ -43,3 +43,10 @@ def validate_amount(value, field="amount"):
     if isinstance(value, bool) or not isinstance(value, (int, float)) or value < 0:
         raise ValueError(f"{field} must be a non-negative number (rupees)")
     return value
+
+def validate_choice(value, allowed, field):
+    if value is None:
+        return None
+    if value not in allowed:
+        raise ValueError(f"{field} must be one of: {', '.join(allowed)}")
+    return value
