@@ -90,3 +90,34 @@ def largest_food():
     return max(-r["amount"] for r in ROWS
                if r["type"] == "debit"
                and any(m in r["description"].lower() for m in FOOD_MERCHANTS))
+
+def category_total_months(category, months):
+    return round(sum(SPEND[m].get(category, 0.0) for m in months), 2)
+
+
+def top_categories(n=3):
+    return sorted(all_categories(), key=category_total, reverse=True)[:n]
+
+
+def peak_month(category):
+    month = max(SPEND, key=lambda m: SPEND[m].get(category, 0.0))
+    return month, SPEND[month].get(category, 0.0)
+
+
+def debits_at_least(amount):
+    return sum(1 for r in ROWS if r["type"] == "debit" and -r["amount"] >= amount)
+
+
+def latest_merchant_debit(name):
+    rows = [r for r in merchant_rows(name) if r["type"] == "debit"]
+    return max(rows, key=lambda r: r["date"])
+
+
+def pct_change(new, old):
+    return round((new - old) / old * 100, 1)
+
+
+def food_average():
+    rows = [r for r in ROWS if r["type"] == "debit"
+            and any(m in r["description"].lower() for m in FOOD_MERCHANTS)]
+    return round(-sum(r["amount"] for r in rows) / len(rows), 2)

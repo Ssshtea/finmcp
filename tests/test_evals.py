@@ -4,6 +4,7 @@ from evals import ground_truth as gt
 from evals.cases import Case, build_cases
 from evals.scoring import numbers_in, score_case
 from evals.hard_cases import build_hard_cases
+from evals.fresh_cases import build_fresh_cases
 
 def test_numbers_in_handles_common_formats():
     assert numbers_in("You spent \u20b959,085.75 in October.") == [59085.75]
@@ -93,3 +94,21 @@ def test_real_no_data_phrasings_pass():
 def test_fabricated_no_data_answer_still_fails():
     crypto = next(c for c in build_cases() if c.id == "nodata-crypto")
     assert not score_case(crypto, "You spent Rs 5,000 on crypto in March.", [])[0]
+
+def test_fresh_cases_are_well_formed():
+    cases = build_fresh_cases()
+    others = build_cases() + build_hard_cases()
+    assert len(cases) == 12
+    assert len({c.id for c in cases}) == 12
+    assert not {c.id for c in cases} & {c.id for c in others}
+    assert not {c.question for c in cases} & {c.question for c in others}
+    assert all(c.split == "fresh" and c.numbers for c in cases)
+
+
+def test_fresh_ground_truth_helpers():
+    assert len(gt.top_categories(3)) == 3
+    _, amount = gt.peak_month("food")
+    assert amount == max(m.get("food", 0.0) for m in gt.SPEND.values())
+    assert gt.debits_at_least(1000) >= 11      # the gym alone is charged 11 times
+    assert gt.latest_merchant_debit("uber")["amount"] < 0
+    assert gt.food_average() > 0

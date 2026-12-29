@@ -11,6 +11,7 @@ from agent.mcp_bridge import MCPBridge
 from evals.cases import build_cases
 from evals.hard_cases import build_hard_cases
 from evals.scoring import score_case
+from evals.fresh_cases import build_fresh_cases
 
 RESULTS_DIR = Path(__file__).resolve().parent / "results"
 
@@ -25,7 +26,9 @@ def load_cases(suite):
         return build_cases()
     if suite == "hard":
         return build_hard_cases()
-    return build_cases() + build_hard_cases()
+    if suite == "fresh":
+        return build_fresh_cases()
+    return build_cases() + build_hard_cases() + build_fresh_cases()
 
 
 async def run(args):
@@ -96,8 +99,10 @@ async def run(args):
         "by_category": {k: {"passed": p, "total": t} for k, (p, t) in by_cat.items()},
     }
 
-    print(f"\nPassed {summary['passed']}/{n} ({summary['pass_rate']:.0%}) | "
-          f"dev {summary['dev_rate']:.0%} | held-out {summary['heldout_rate']:.0%} | "
+    splits = ""
+    if any(r["split"] != "fresh" for r in records):
+        splits = f"dev {summary['dev_rate']:.0%} | held-out {summary['heldout_rate']:.0%} | "
+    print(f"\nPassed {summary['passed']}/{n} ({summary['pass_rate']:.0%}) | {splits}"
           f"tool match {summary['tool_match_rate']:.0%}")
     print(f"avg {summary['avg_steps']:.1f} steps, {summary['avg_tokens']:.0f} tokens per question"
           f" | infrastructure errors: {errors}")
@@ -116,7 +121,7 @@ async def run(args):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--label", default="run", help="name for this run, e.g. baseline-1")
-    p.add_argument("--suite", default="core", choices=["core", "hard", "all"])
+    p.add_argument("--suite", default="core", choices=["core", "hard", "all", "fresh"])
     p.add_argument("--provider", help="gemini or groq (overrides LLM_PROVIDER)")
     p.add_argument("--only", nargs="*", help="case ids or categories to run")
     p.add_argument("--delay", type=float, default=2.0, help="seconds between questions")
