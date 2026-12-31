@@ -1,0 +1,280 @@
+{
+  "label": "fresh-gemini-1",
+  "suite": "fresh",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp": "2026-12-29T11:24:22",
+  "total": 12,
+  "passed": 12,
+  "errors": 0,
+  "pass_rate": 1.0,
+  "dev_rate": 0.0,
+  "heldout_rate": 0.0,
+  "tool_match_rate": 1.0,
+  "avg_steps": 2.0833333333333335,
+  "avg_tokens": 3604.4166666666665,
+  "by_category": {
+    "combined_filter": {
+      "passed": 1,
+      "total": 1
+    },
+    "ranking": {
+      "passed": 1,
+      "total": 1
+    },
+    "peak_by_group": {
+      "passed": 1,
+      "total": 1
+    },
+    "latest_item": {
+      "passed": 1,
+      "total": 1
+    },
+    "two_merchants": {
+      "passed": 1,
+      "total": 1
+    },
+    "single_day": {
+      "passed": 1,
+      "total": 1
+    },
+    "threshold_count": {
+      "passed": 1,
+      "total": 1
+    },
+    "derived_ratio": {
+      "passed": 2,
+      "total": 2
+    },
+    "hypothetical": {
+      "passed": 1,
+      "total": 1
+    },
+    "sign_flip": {
+      "passed": 1,
+      "total": 1
+    },
+    "average_by_category": {
+      "passed": 1,
+      "total": 1
+    }
+  },
+  "cases": [
+    {
+      "id": "f-transport-h2",
+      "category": "combined_filter",
+      "split": "fresh",
+      "question": "How much did I spend on transport between July and November 2026, inclusive?",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "You spent a total of Rs 4,765.37 on transport between July and November 2026.",
+      "tools": [
+        "search_transactions"
+      ],
+      "steps": 2,
+      "tokens": 3695,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "f-top3",
+      "category": "ranking",
+      "split": "fresh",
+      "question": "What are my top three spending categories across the whole statement?",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "Your top three spending categories across the entire statement are:\n\n1. **Shopping**: Rs 84,954.40 (42.8% of total spending)\n2. **Groceries**: Rs 37,116.66 (18.7% of total spending)\n3. **Subscriptions**: Rs 28,237.00 (14.2% of total spending)",
+      "tools": [
+        "spending_overview"
+      ],
+      "steps": 2,
+      "tokens": 3453,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "f-food-peak",
+      "category": "peak_by_group",
+      "split": "fresh",
+      "question": "In which month did I spend the most on food, and how much was it?",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "You spent the most on food in August 2026, totaling Rs 3,275.21.",
+      "tools": [
+        "spending_overview",
+        "monthly_summary",
+        "monthly_summary",
+        "monthly_summary",
+        "monthly_summary",
+        "monthly_summary",
+        "monthly_summary",
+        "monthly_summary",
+        "monthly_summary",
+        "monthly_summary",
+        "monthly_summary",
+        "monthly_summary"
+      ],
+      "steps": 3,
+      "tokens": 7760,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "f-uber-latest",
+      "category": "latest_item",
+      "split": "fresh",
+      "question": "What was the amount of my most recent Uber ride?",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "Your most recent Uber ride was on 2026-11-13 for Rs 73.92.",
+      "tools": [
+        "search_transactions"
+      ],
+      "steps": 2,
+      "tokens": 3132,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "f-amazon-flipkart",
+      "category": "two_merchants",
+      "split": "fresh",
+      "question": "How much did I spend at Amazon and Flipkart combined?",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "You have spent a combined total of Rs 39,954.40 at Amazon and Flipkart.\n\n*   **Amazon:** Rs 25,938.93 (13 transactions)\n*   **Flipkart:** Rs 14,015.47 (8 transactions)",
+      "tools": [
+        "search_transactions",
+        "search_transactions"
+      ],
+      "steps": 2,
+      "tokens": 4205,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "f-single-day",
+      "category": "single_day",
+      "split": "fresh",
+      "question": "How much did I spend in total on 14 October 2026?",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "You spent a total of Rs 45,128.62 on 14 October 2026.",
+      "tools": [
+        "search_transactions"
+      ],
+      "steps": 2,
+      "tokens": 2576,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "f-debits-1000",
+      "category": "threshold_count",
+      "split": "fresh",
+      "question": "How many spending transactions were Rs 1,000 or more?",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "There were 50 spending transactions of Rs 1,000 or more.",
+      "tools": [
+        "search_transactions"
+      ],
+      "steps": 2,
+      "tokens": 3959,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "f-pct-change",
+      "category": "derived_ratio",
+      "split": "fresh",
+      "question": "By what percentage did my total spending change from September to October 2026?",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "Your total spending increased by approximately 530.23% from September 2026 to October 2026.\n\n*   **September 2026 total spending:** Rs 9,375.27\n*   **October 2026 total spending:** Rs 59,085.75\n*   **Total increase:** Rs 49,710.48",
+      "tools": [
+        "compare_months"
+      ],
+      "steps": 2,
+      "tokens": 2994,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "f-per-day",
+      "category": "derived_ratio",
+      "split": "fresh",
+      "question": "On average, how much did I spend per day in October 2026?",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "In October 2026, you spent a total of Rs 59,085.75. Since October has 31 days, your average daily spending was Rs 1,905.99.",
+      "tools": [
+        "monthly_summary"
+      ],
+      "steps": 2,
+      "tokens": 2420,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "f-gym-saving",
+      "category": "hypothetical",
+      "split": "fresh",
+      "question": "How much would I save per year if I cancelled my gym membership?",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "If you cancelled your gym membership, you would save Rs 18,000.00 per year.",
+      "tools": [
+        "find_subscriptions"
+      ],
+      "steps": 2,
+      "tokens": 2638,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "f-oct-overspend",
+      "category": "sign_flip",
+      "split": "fresh",
+      "question": "Did I spend more than I earned in October 2026? By how much?",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "Yes, you spent more than you earned in October 2026. You spent Rs 59,085.75 and earned Rs 30,000.00, meaning you spent Rs 29,085.75 more than your income for that month.",
+      "tools": [
+        "monthly_summary"
+      ],
+      "steps": 2,
+      "tokens": 2438,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "f-food-average",
+      "category": "average_by_category",
+      "split": "fresh",
+      "question": "What is the average amount of my food transactions?",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "The average amount of your food transactions is Rs 270.27. This is based on a total of 95 food transactions.",
+      "tools": [
+        "search_transactions"
+      ],
+      "steps": 2,
+      "tokens": 3983,
+      "tool_ok": true,
+      "hit_step_limit": false
+    }
+  ]
+}

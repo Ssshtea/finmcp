@@ -48,6 +48,7 @@ def search_transactions(
     max_amount: float | None = None,
     transaction_type: str | None = None,
     order: str = "date",
+    group_by: str | None = None,
 ) -> dict:
     """Search bank transactions and get exact totals. All filters are optional and
     combined with AND. keyword matches the description (e.g. 'Swiggy'). category is
@@ -56,7 +57,11 @@ def search_transactions(
     size of the amount in rupees, ignoring sign. transaction_type is 'debit'
     (spending) or 'credit' (money received). order is 'date' (oldest first) or
     'largest_first' (biggest amounts first; use limit=1 for the single largest).
-
+    
+    group_by is 'month' or 'category': the result then includes a `breakdown` with
+    the number of transactions, spent and received for each group, computed over all
+    matches. Use it for questions like 'which month had the highest X'.
+    
     The result has total_matches, total_spent (sum of debits), total_received,
     debit_count and average_debit, computed over ALL matching transactions, plus a
     `transactions` list capped at `limit` (default 20, maximum 200). For totals,
@@ -72,6 +77,7 @@ def search_transactions(
     validate_amount(max_amount, "max_amount")
     validate_choice(transaction_type, ("debit", "credit"), "transaction_type")
     validate_choice(order, ("date", "largest_first"), "order")
+    validate_choice(group_by, ("month", "category"), "group_by")
     if start_date and end_date and start_date > end_date:
         raise ValueError("start_date must not be after end_date")
     if min_amount is not None and max_amount is not None and min_amount > max_amount:
@@ -79,7 +85,7 @@ def search_transactions(
     with closing(_conn()) as conn:
         return queries.search_summary(
             conn, keyword, category, start_date, end_date, limit,
-            min_amount, max_amount, transaction_type, order,
+            min_amount, max_amount, transaction_type, order, group_by,
         )
 
 @mcp.tool()

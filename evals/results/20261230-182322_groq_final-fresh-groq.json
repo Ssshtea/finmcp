@@ -1,0 +1,270 @@
+{
+  "label": "final-fresh-groq",
+  "suite": "fresh",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "timestamp": "2026-12-30T18:23:22",
+  "total": 12,
+  "passed": 12,
+  "errors": 0,
+  "pass_rate": 1.0,
+  "dev_rate": 0.0,
+  "heldout_rate": 0.0,
+  "tool_match_rate": 1.0,
+  "avg_steps": 2.1666666666666665,
+  "avg_tokens": 3391.0,
+  "by_category": {
+    "combined_filter": {
+      "passed": 1,
+      "total": 1
+    },
+    "ranking": {
+      "passed": 1,
+      "total": 1
+    },
+    "peak_by_group": {
+      "passed": 1,
+      "total": 1
+    },
+    "latest_item": {
+      "passed": 1,
+      "total": 1
+    },
+    "two_merchants": {
+      "passed": 1,
+      "total": 1
+    },
+    "single_day": {
+      "passed": 1,
+      "total": 1
+    },
+    "threshold_count": {
+      "passed": 1,
+      "total": 1
+    },
+    "derived_ratio": {
+      "passed": 2,
+      "total": 2
+    },
+    "hypothetical": {
+      "passed": 1,
+      "total": 1
+    },
+    "sign_flip": {
+      "passed": 1,
+      "total": 1
+    },
+    "average_by_category": {
+      "passed": 1,
+      "total": 1
+    }
+  },
+  "cases": [
+    {
+      "id": "f-transport-h2",
+      "category": "combined_filter",
+      "split": "fresh",
+      "question": "How much did I spend on transport between July and November 2026, inclusive?",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "You spent **Rs\u202f4,765.37** on transport from\u202fJuly\u202f1\u202f2026 through\u202fNovember\u202f30\u202f2026.",
+      "tools": [
+        "search_transactions"
+      ],
+      "steps": 2,
+      "tokens": 3327,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "f-top3",
+      "category": "ranking",
+      "split": "fresh",
+      "question": "What are my top three spending categories across the whole statement?",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "**Top three spending categories (overall):**\n\n1. **Shopping** \u2013\u202fRs\u202f84,954.40 (\u2248\u202f42.8\u202f% of total spend)  \n2. **Groceries** \u2013\u202fRs\u202f37,116.66 (\u2248\u202f18.7\u202f% of total spend)  \n3. **Subscriptions** \u2013\u202fRs\u202f28,237.00 (\u2248\u202f14.2\u202f% of total spend)",
+      "tools": [
+        "spending_overview"
+      ],
+      "steps": 2,
+      "tokens": 3021,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "f-food-peak",
+      "category": "peak_by_group",
+      "split": "fresh",
+      "question": "In which month did I spend the most on food, and how much was it?",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "You spent the most on food in **August\u202f2026**, with a total of **Rs\u202f3,275.21**.",
+      "tools": [
+        "spending_overview",
+        "search_transactions"
+      ],
+      "steps": 3,
+      "tokens": 6858,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "f-uber-latest",
+      "category": "latest_item",
+      "split": "fresh",
+      "question": "What was the amount of my most recent Uber ride?",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "The latest Uber ride was for **Rs\u202f73.92**.",
+      "tools": [
+        "search_transactions"
+      ],
+      "steps": 2,
+      "tokens": 2629,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "f-amazon-flipkart",
+      "category": "two_merchants",
+      "split": "fresh",
+      "question": "How much did I spend at Amazon and Flipkart combined?",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "You spent **Rs\u202f39,954.40** in total at Amazon and Flipkart combined. (Amazon\u202f=\u202fRs\u202f25,938.93; Flipkart\u202f=\u202fRs\u202f14,015.47)",
+      "tools": [
+        "search_transactions",
+        "search_transactions"
+      ],
+      "steps": 3,
+      "tokens": 5619,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "f-single-day",
+      "category": "single_day",
+      "split": "fresh",
+      "question": "How much did I spend in total on 14 October 2026?",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "You spent a total of **Rs\u202f45,128.62** on\u202f14\u202fOctober\u202f2026.",
+      "tools": [
+        "search_transactions"
+      ],
+      "steps": 2,
+      "tokens": 2351,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "f-debits-1000",
+      "category": "threshold_count",
+      "split": "fresh",
+      "question": "How many spending transactions were Rs 1,000 or more?",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "**There were 50 spending (debit) transactions of Rs\u202f1,000 or more.**",
+      "tools": [
+        "search_transactions"
+      ],
+      "steps": 2,
+      "tokens": 3492,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "f-pct-change",
+      "category": "derived_ratio",
+      "split": "fresh",
+      "question": "By what percentage did my total spending change from September to October 2026?",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "Your total spending rose by **530\u202f%** from September\u202f2026 to October\u202f2026 (increase of Rs\u202f49,710.48 on a September base of Rs\u202f9,375.27).",
+      "tools": [
+        "compare_months"
+      ],
+      "steps": 2,
+      "tokens": 2615,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "f-per-day",
+      "category": "derived_ratio",
+      "split": "fresh",
+      "question": "On average, how much did I spend per day in October 2026?",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "You spent on average **\u2248\u202fRs\u202f1,905.99 per day** in October\u202f2026 (total spend\u202fRs\u202f59,085.75 \u00f7\u202f31\u202fdays).",
+      "tools": [
+        "monthly_summary"
+      ],
+      "steps": 2,
+      "tokens": 2489,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "f-gym-saving",
+      "category": "hypothetical",
+      "split": "fresh",
+      "question": "How much would I save per year if I cancelled my gym membership?",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "You would save **Rs\u202f18,000** per year by cancelling your gym membership.",
+      "tools": [
+        "find_subscriptions"
+      ],
+      "steps": 2,
+      "tokens": 2521,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "f-oct-overspend",
+      "category": "sign_flip",
+      "split": "fresh",
+      "question": "Did I spend more than I earned in October 2026? By how much?",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "Yes. You spent **Rs\u202f29,085.75** more than you earned in October\u202f2026 (income\u202fRs\u202f30,000\u202fvs. spend\u202fRs\u202f59,085.75).",
+      "tools": [
+        "monthly_summary"
+      ],
+      "steps": 2,
+      "tokens": 2317,
+      "tool_ok": true,
+      "hit_step_limit": false
+    },
+    {
+      "id": "f-food-average",
+      "category": "average_by_category",
+      "split": "fresh",
+      "question": "What is the average amount of my food transactions?",
+      "error": null,
+      "passed": true,
+      "failures": [],
+      "answer": "**Average food transaction:**\u202fRs\u202f270.27 per debit.",
+      "tools": [
+        "search_transactions"
+      ],
+      "steps": 2,
+      "tokens": 3453,
+      "tool_ok": true,
+      "hit_step_limit": false
+    }
+  ]
+}

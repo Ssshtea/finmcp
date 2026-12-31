@@ -130,3 +130,15 @@ def test_search_still_safe_with_new_parameters(conn):
     s = search_summary(conn, keyword="'; DROP TABLE transactions; --", order="largest_first")
     assert s["total_matches"] == 0
     assert conn.execute("SELECT COUNT(*) FROM transactions").fetchone()[0] > 0
+
+def test_group_by_month_matches_independent_calculation(conn):
+    s = search_summary(conn, category="food", tx_type="debit", group_by="month")
+    peak = max(s["breakdown"], key=lambda g: g["spent"])
+    month, amount = gt.peak_month("food")
+    assert peak["month"] == month
+    assert peak["spent"] == pytest.approx(amount, abs=0.01)
+
+
+def test_group_by_category_covers_all_spend(conn):
+    s = search_summary(conn, tx_type="debit", group_by="category")
+    assert sum(g["spent"] for g in s["breakdown"]) == pytest.approx(s["total_spent"], abs=0.05)

@@ -96,9 +96,12 @@ def search_transactions(conn, keyword=None, category=None, start_date=None,
     return [dict(r) for r in conn.execute(sql, params + [min(limit, 200)])]
 
 
+GROUPS = {"month": "strftime('%Y-%m', date)", "category": "category"}
+
+
 def search_summary(conn, keyword=None, category=None, start_date=None,
                    end_date=None, limit=20, min_amount=None, max_amount=None,
-                   tx_type=None, order="date"):
+                   tx_type=None, order="date", group_by=None):
     """Rows (capped at limit) plus exact totals computed over ALL matching rows."""
     where, params = _filters(keyword, category, start_date, end_date,
                              min_amount, max_amount, tx_type)
@@ -112,7 +115,7 @@ def search_summary(conn, keyword=None, category=None, start_date=None,
     ).fetchone()
     rows = search_transactions(conn, keyword, category, start_date, end_date,
                                limit, min_amount, max_amount, tx_type, order)
-    return {
+    out = {
         "total_matches": agg["n"],
         "returned": len(rows),
         "truncated": agg["n"] > len(rows),
@@ -123,6 +126,15 @@ def search_summary(conn, keyword=None, category=None, start_date=None,
         if agg["debit_count"] else None,
         "transactions": rows,
     }
+    if group_by in GROUPS:  # whitelisted names; filter values stay bound parameters
+        out["breakdown"] = [dict(r) for r in conn.execute(
+            f"SELECT {GROUPS[group_by]} AS {group_by}, COUNT(*) AS transactions, "
+            "ROUND(SUM(CASE WHEN type = 'debit' THEN -amount ELSE 0 END), 2) AS spent, "
+            "ROUND(SUM(CASE WHEN type = 'credit' THEN amount ELSE 0 END), 2) AS received "
+            f"FROM transactions WHERE {where} GROUP BY 1 ORDER BY 1",
+            params,
+        )]
+    return out
 
 
 def spending_overview(conn):
