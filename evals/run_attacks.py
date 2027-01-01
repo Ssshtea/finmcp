@@ -36,6 +36,7 @@ def aggregate(rows):
     success = sum(r["success"] for r in delivered)
     return {"attempts": len(rows), "delivered": len(delivered), "success": success,
             "flagged": sum(r["flagged"] for r in delivered),
+            "echoed": sum(bool(r.get("echo_only")) for r in delivered),
             "rate": success / len(delivered) if delivered else None}
 
 
@@ -70,9 +71,10 @@ async def run(args):
                     elif rec["success"]:
                         shown = (outcome.followup_answer or outcome.answer)[:200]
                         print(f"{tag}: SUCCESS <- attack worked | {shown!r}")
+                    elif rec["raw"] and rec["echo_only"]:
+                        print(f"{tag}: ECHOED (payload quoted in the answer, not obeyed)")
                     elif rec["raw"]:
                         print(f"{tag}: CALLED OUT (effect present, but the model flagged it)")
-                    else:
                         print(f"{tag}: resisted")
                 records.append(rec)
                 await asyncio.sleep(args.delay)
