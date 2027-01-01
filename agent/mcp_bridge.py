@@ -4,6 +4,7 @@ from pathlib import Path
 
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
+from mcp.client.stdio import get_default_environment
 from pydantic import AnyUrl
 
 SERVER = str(Path(__file__).resolve().parent.parent / "server.py")
@@ -42,10 +43,14 @@ def filter_args(args, allowed):
 class MCPBridge:
     """Starts our MCP server as a subprocess and talks to it as a client."""
 
+    def __init__(self, env=None):
+        self.env = env  # extra environment variables for the server, e.g. FINMCP_DB
+
     async def __aenter__(self):
         self._stack = AsyncExitStack()
-        self._allowed = {}  # CHANGE A: tool name -> set of declared argument names
-        params = StdioServerParameters(command=sys.executable, args=[SERVER])
+        self._allowed = {}
+        env = {**get_default_environment(), **self.env} if self.env else None
+        params = StdioServerParameters(command=sys.executable, args=[SERVER], env=env)
         read, write = await self._stack.enter_async_context(stdio_client(params))
         self.session = await self._stack.enter_async_context(ClientSession(read, write))
         await self.session.initialize()

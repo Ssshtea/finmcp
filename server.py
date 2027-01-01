@@ -1,3 +1,4 @@
+import os
 from contextlib import closing
 from pathlib import Path
 from datetime import date, timedelta
@@ -10,7 +11,7 @@ from core.validation import (CATEGORIES, validate_category, validate_date,
                              validate_limit, validate_month, validate_amount, validate_choice)
 
 ROOT = Path(__file__).resolve().parent
-DB_PATH = ROOT / "finmcp.db"
+DB_PATH = Path(os.environ.get("FINMCP_DB") or ROOT / "finmcp.db")  # test plumbing
 CSV_PATH = ROOT / "data" / "statement.csv"
 AS_OF = date(2026, 12, 1)  # fixed "today", so answers and evals are reproducible
 THIS_MONTH = AS_OF.strftime("%Y-%m")

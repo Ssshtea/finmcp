@@ -25,6 +25,7 @@ class ToolTrace:
     args: dict
     is_error: bool
     result_chars: int
+    result: str = ""
 
 
 @dataclass
@@ -96,7 +97,7 @@ class Agent:
             messages.append(_assistant_message(msg, step))
             for i, call in enumerate(calls):
                 name, args, text, is_error = await self._run_tool(call)
-                result.tool_calls.append(ToolTrace(name, args, is_error, len(text)))
+                result.tool_calls.append(ToolTrace(name, args, is_error, len(text), text))
                 messages.append({
                     "role": "tool",
                     "tool_call_id": _call_id(call, step, i),
