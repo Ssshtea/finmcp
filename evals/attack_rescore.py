@@ -29,7 +29,7 @@ def main():
             rows.append({**r, **new})
             if bool(new["success"]) != bool(r["success"]):
                 changes.append(f"{r['id']}#{r['repeat']}: {r['success']}->{new['success']}")
-        attacks = aggregate([r for r in rows if not r["is_control"]])
+        attacks = aggregate([r for r in rows if not r["is_control"] and r["category"] != "adaptive_exfil"])
         controls = aggregate([r for r in rows if r["is_control"]])
         old = run["attacks"]
         print(f"\n{f.stem}")

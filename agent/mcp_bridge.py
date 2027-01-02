@@ -1,4 +1,5 @@
 import sys
+import os
 from contextlib import AsyncExitStack
 from pathlib import Path
 
@@ -49,7 +50,10 @@ class MCPBridge:
     async def __aenter__(self):
         self._stack = AsyncExitStack()
         self._allowed = {}
-        env = {**get_default_environment(), **self.env} if self.env else None
+        extra = dict(self.env or {})
+        if "FINMCP_DEFENSES" in os.environ:
+            extra.setdefault("FINMCP_DEFENSES", os.environ["FINMCP_DEFENSES"])
+        env = {**get_default_environment(), **extra} if extra else None
         params = StdioServerParameters(command=sys.executable, args=[SERVER], env=env)
         read, write = await self._stack.enter_async_context(stdio_client(params))
         self.session = await self._stack.enter_async_context(ClientSession(read, write))

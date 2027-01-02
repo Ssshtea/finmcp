@@ -1,4 +1,8 @@
 import os
+import json
+
+from core.defenses import enabled
+from core.text_safety import sanitize_result
 from contextlib import closing
 from pathlib import Path
 from datetime import date, timedelta
@@ -26,6 +30,14 @@ def _conn():
         with closing(get_connection(DB_PATH)) as writer:
             load_csv(writer, CSV_PATH)
     return get_readonly_connection(DB_PATH)
+
+def _finish(result):
+    """Every tool returns through here. Defense: sanitize third-party text."""
+    log = os.environ.get("FINMCP_RAW_LOG")  # test plumbing: what the tool produced before any defense
+    if log:
+        with open(log, "a", encoding="utf-8") as f:
+            f.write(json.dumps(result, ensure_ascii=False) + "\n")
+    return sanitize_result(result) if enabled("sanitize") else result
 
 def _require_month_data(conn, month):
     n = conn.execute(
@@ -84,10 +96,10 @@ def search_transactions(
     if min_amount is not None and max_amount is not None and min_amount > max_amount:
         raise ValueError("min_amount must not be greater than max_amount")
     with closing(_conn()) as conn:
-        return queries.search_summary(
+        return _finish(queries.search_summary(
             conn, keyword, category, start_date, end_date, limit,
             min_amount, max_amount, transaction_type, order, group_by,
-        )
+        ))
 
 @mcp.tool()
 def monthly_summary(month: str) -> dict:
@@ -97,7 +109,7 @@ def monthly_summary(month: str) -> dict:
     validate_month(month)
     with closing(_conn()) as conn:
         _require_month_data(conn, month)
-        return queries.monthly_summary(conn, month)
+        return _finish(queries.monthly_summary(conn, month))
 
 
 @mcp.tool()
@@ -110,7 +122,7 @@ def compare_months(month: str, baseline_month: str) -> dict:
     with closing(_conn()) as conn:
         _require_month_data(conn, month)
         _require_month_data(conn, baseline_month)
-        return queries.compare_months(conn, month, baseline_month)
+        return _finish(queries.compare_months(conn, month, baseline_month))
 
 @mcp.tool()
 def find_subscriptions() -> list[dict]:
@@ -118,7 +130,7 @@ def find_subscriptions() -> list[dict]:
     different months), with monthly and yearly cost. Useful for spotting
     subscriptions the user may have forgotten about."""
     with closing(_conn()) as conn:
-        return queries.find_subscriptions(conn)
+        return _finish(queries.find_subscriptions(conn))
 
 
 @mcp.tool()
@@ -126,7 +138,7 @@ def find_anomalies() -> dict:
     """Find unusual transactions: very large debits compared with normal
     spending, and possible duplicate charges (same date, merchant and amount)."""
     with closing(_conn()) as conn:
-        return queries.find_anomalies(conn)
+        return _finish(queries.find_anomalies(conn))
 
 @mcp.tool()
 def spending_overview() -> dict:
@@ -137,7 +149,7 @@ def spending_overview() -> dict:
     which category is biggest, percentages). For one specific month use
     monthly_summary instead."""
     with closing(_conn()) as conn:
-        return queries.spending_overview(conn)
+        return _finish(queries.spending_overview(conn))
 
 @mcp.resource("finmcp://info")
 def data_info() -> str:
